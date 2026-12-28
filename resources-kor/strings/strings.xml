@@ -18,4 +18,21 @@
     <string id="radiusTitle">도장 인정 거리 (m)</string>
     <string id="radiusPrompt">인증센터에 이 거리 안으로 들어가면 도장을 받습니다. 기본값: 100</string>
     <string id="radiusError">30~500 사이로 입력하세요</string>
+    <string id="d1">앱 설치 전 완주: 아라</string>
+    <string id="d2">앱 설치 전 완주: 한강</string>
+    <string id="d3">앱 설치 전 완주: 남한강</string>
+    <string id="d4">앱 설치 전 완주: 새재</string>
+    <string id="d5">앱 설치 전 완주: 낙동강</string>
+    <string id="d6">앱 설치 전 완주: 금강</string>
+    <string id="d7">앱 설치 전 완주: 영산강</string>
+    <string id="d8">앱 설치 전 완주: 북한강</string>
+    <string id="d9">앱 설치 전 완주: 섬진강</string>
+    <string id="d10">앱 설치 전 완주: 오천</string>
+    <string id="d11">앱 설치 전 완주: 동해안 (강원)</string>
+    <string id="d12">앱 설치 전 완주: 동해안 (경북)</string>
+    <string id="d13">앱 설치 전 완주: 제주</string>
+    <string id="eraseTitle">모든 도장 지우기</string>
+    <string id="fitRide">획득한 도장</string>
+    <string id="fitTotal">모은 도장</string>
+    <string id="fitUnit">개</string>
 </strings>

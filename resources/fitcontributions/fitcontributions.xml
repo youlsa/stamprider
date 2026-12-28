@@ -1,0 +1,6 @@
+<fitContributions>
+    <fitField id="0" displayInActivitySummary="true" sortOrder="0" precision="0"
+        dataLabel="@Strings.fitRide" unitLabel="@Strings.fitUnit" />
+    <fitField id="1" displayInActivitySummary="true" sortOrder="1" precision="0"
+        dataLabel="@Strings.fitTotal" unitLabel="@Strings.fitUnit" />
+</fitContributions>

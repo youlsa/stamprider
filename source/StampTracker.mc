@@ -46,8 +46,51 @@ class StampTracker {
         }
     }
 
-    // Debug: mark booths as stamped today.
+    // A route the rider finished before installing the app: on = every booth of the route
+    // not stamped yet gets the "earlier" mark (1, shown without a date); off = those marks
+    // are taken away again. Stamps collected by riding are never touched.
+    function setDoneBefore(route as Number, on as Boolean) as Void {
+        var ids = Centers.ROUTE_BOOTHS[route];
+        var changed = false;
+        for (var i = 0; i < ids.size(); i++) {
+            var id = ids[i];
+            if (on && got[id] == 0) {
+                got[id] = 1;
+                changed = true;
+            } else if (!on && got[id] == 1 && !inDoneRoute(id)) {
+                got[id] = 0;
+                changed = true;
+            }
+        }
+        if (changed) {
+            Application.Storage.setValue(KEY_GOT, got);
+        }
+    }
+
+    // Routes currently switched on in the settings (set by the view before setDoneBefore).
+    var doneRoutes as Array<Boolean> = [] as Array<Boolean>;
+
+    hidden function inDoneRoute(id as Number) as Boolean {
+        for (var r = 0; r < doneRoutes.size(); r++) {
+            if (doneRoutes[r] && Centers.ROUTE_BOOTHS[r].indexOf(id) >= 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function eraseAll() as Void {
+        for (var i = 0; i < Centers.COUNT; i++) {
+            got[i] = 0;
+        }
+        Application.Storage.setValue(KEY_GOT, got);
+    }
+
+    // Debug: start from exactly these booths stamped today (not saved).
     function preset(ids as Array<Number>) as Void {
+        for (var i = 0; i < Centers.COUNT; i++) {
+            got[i] = 0;
+        }
         for (var i = 0; i < ids.size(); i++) {
             got[ids[i]] = today();
         }

@@ -1,6 +1,7 @@
 import Toybox.Activity;
 import Toybox.Application;
 import Toybox.Attention;
+import Toybox.FitContributor;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -40,6 +41,9 @@ class StampRiderView extends WatchUi.DataField {
     hidden var mHasFix = false;
     hidden var mHeading = 0.0f;     // radians, direction of travel
     hidden var mRoute = -1;         // preferred route from settings, -1 = any
+    hidden var mRideStamps = 0;     // booths stamped during this activity
+    hidden var mRideField = null;   // FIT session fields (null where not supported)
+    hidden var mTotalField = null;
 
     function initialize() {
         DataField.initialize();
@@ -49,6 +53,23 @@ class StampRiderView extends WatchUi.DataField {
         }
         mKorean = SHOT_KOREAN == 1 || System.getDeviceSettings().systemLanguage == System.LANGUAGE_KOR;
         readSettings();
+        // stamps of this ride and the collection total, shown in the Garmin Connect summary
+        if (self has :createField) {
+            mRideField = createField("Stamps", 0, FitContributor.DATA_TYPE_UINT8,
+                {:mesgType => FitContributor.MESG_TYPE_SESSION, :units => "stamps"});
+            mTotalField = createField("Stamp collection", 1, FitContributor.DATA_TYPE_UINT8,
+                {:mesgType => FitContributor.MESG_TYPE_SESSION, :units => "stamps"});
+            updateFit();
+        }
+    }
+
+    hidden function updateFit() as Void {
+        if (mRideField != null) {
+            mRideField.setData(mRideStamps);
+        }
+        if (mTotalField != null) {
+            mTotalField.setData(mTracker.totalGot());
+        }
     }
 
     function readSettings() as Void {
@@ -59,6 +80,30 @@ class StampRiderView extends WatchUi.DataField {
         }
         var m = Application.Properties.getValue("radius");
         mTracker.setRadius((m instanceof Number && m >= 30) ? m : 100);
+
+        // "erase all stamps": acts once each time the switch is turned on
+        var erase = Application.Properties.getValue("eraseStamps") == true;
+        var was = Application.Storage.getValue("eraseSeen") == true;
+        if (erase && !was) {
+            mTracker.eraseAll();
+        }
+        if (erase != was) {
+            Application.Storage.setValue("eraseSeen", erase);
+        }
+
+        // routes finished before the app
+        var n = Centers.ROUTE_BOOTHS.size();
+        var done = new Array<Boolean>[n];
+        for (var i = 0; i < n; i++) {
+            done[i] = Application.Properties.getValue("done" + (i + 1)) == true;
+        }
+        mTracker.doneRoutes = done;
+        for (var i = 0; i < n; i++) {
+            mTracker.setDoneBefore(i, done[i]);
+        }
+        if (mTotalField != null) {
+            updateFit();
+        }
     }
 
     function compute(info as Activity.Info) as Void {
@@ -89,6 +134,8 @@ class StampRiderView extends WatchUi.DataField {
         mHasFix = true;
         var stamped = mTracker.update(lat, lon, mRoute);
         if (stamped >= 0) {
+            mRideStamps++;
+            updateFit();
             celebrate(stamped);
         }
     }
@@ -145,12 +192,21 @@ class StampRiderView extends WatchUi.DataField {
 
     // ------------------------------------------------------------------ alert
 
+    hidden function alertFor(id as Number, r as Number) as StampAlert {
+        var p = mTracker.routeProgress(r);
+        var title = mKorean ? "도장 쾅!" : "Stamped!";
+        var line = routeName(r) + " " + p[0] + "/" + p[1];
+        if (p[0] == p[1]) {
+            // the last booth of a route
+            title = mKorean ? routeName(r) + " 완주!" : routeName(r) + " done!";
+            line = (mKorean ? "전체 " : "total ") + mTracker.totalGot() + "/" + Centers.COUNT;
+        }
+        return new StampAlert(label(id), dateText(StampTracker.today()), title, name(id), line);
+    }
+
     hidden function celebrate(id as Number) as Void {
         if (WatchUi.DataField has :showAlert) {
-            var r = mTracker.stampedRoute;
-            var p = mTracker.routeProgress(r);
-            showAlert(new StampAlert(label(id), dateText(mTracker.got[id]), mKorean ? "도장 쾅!" : "Stamped!",
-                name(id), routeName(r) + " " + p[0] + "/" + p[1]));
+            showAlert(alertFor(id, mTracker.stampedRoute));
         }
         if (Attention has :playTone) {
             Attention.playTone(Attention.TONE_SUCCESS);
@@ -165,10 +221,7 @@ class StampRiderView extends WatchUi.DataField {
 
     function onUpdate(dc as Graphics.Dc) as Void {
         if (SHOT_ALERT >= 0) {
-            var sr = StampTracker.routeOf(SHOT_ALERT);
-            var sp = mTracker.routeProgress(sr);
-            new StampAlert(label(SHOT_ALERT), dateText(StampTracker.today()), mKorean ? "도장 쾅!" : "Stamped!",
-                name(SHOT_ALERT), routeName(sr) + " " + sp[0] + "/" + sp[1]).onUpdate(dc);
+            alertFor(SHOT_ALERT, StampTracker.routeOf(SHOT_ALERT)).onUpdate(dc);
             return;
         }
         var w = dc.getWidth();
@@ -352,7 +405,7 @@ class StampRiderView extends WatchUi.DataField {
         }
         var r = d / 2 - pw;
         if (got != 0) {
-            var date = (d >= 50) ? dateText(got) : null;
+            var date = (d >= 50 && got > 1) ? dateText(got) : null;   // 1: stamped before the app
             InkStamp.draw(dc, cx, cy, d, label, date, id, f);
         } else {
             dc.setColor(C_EMPTY, Graphics.COLOR_TRANSPARENT);

@@ -3,4 +3,20 @@
     <property id="route" type="number">0</property>
     <!-- metres from a booth that count as a visit -->
     <property id="radius" type="number">100</property>
+    <!-- routes finished before installing the app: their booths count as stamped (no date) -->
+    <property id="done1" type="boolean">false</property>
+    <property id="done2" type="boolean">false</property>
+    <property id="done3" type="boolean">false</property>
+    <property id="done4" type="boolean">false</property>
+    <property id="done5" type="boolean">false</property>
+    <property id="done6" type="boolean">false</property>
+    <property id="done7" type="boolean">false</property>
+    <property id="done8" type="boolean">false</property>
+    <property id="done9" type="boolean">false</property>
+    <property id="done10" type="boolean">false</property>
+    <property id="done11" type="boolean">false</property>
+    <property id="done12" type="boolean">false</property>
+    <property id="done13" type="boolean">false</property>
+    <!-- erases every stamp once each time it is switched on -->
+    <property id="eraseStamps" type="boolean">false</property>
 </properties>

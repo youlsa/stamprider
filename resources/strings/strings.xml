@@ -18,4 +18,21 @@
     <string id="radiusTitle">Stamp radius (m)</string>
     <string id="radiusPrompt">How close you must ride to a booth to collect its stamp. Default: 100</string>
     <string id="radiusError">Enter 30 to 500</string>
+    <string id="d1">Finished before: Ara</string>
+    <string id="d2">Finished before: Hangang</string>
+    <string id="d3">Finished before: Namhangang</string>
+    <string id="d4">Finished before: Saejae</string>
+    <string id="d5">Finished before: Nakdonggang</string>
+    <string id="d6">Finished before: Geumgang</string>
+    <string id="d7">Finished before: Yeongsangang</string>
+    <string id="d8">Finished before: Bukhangang</string>
+    <string id="d9">Finished before: Seomjingang</string>
+    <string id="d10">Finished before: Ocheon</string>
+    <string id="d11">Finished before: East Coast (Gangwon)</string>
+    <string id="d12">Finished before: East Coast (Gyeongbuk)</string>
+    <string id="d13">Finished before: Jeju</string>
+    <string id="eraseTitle">Erase all stamps</string>
+    <string id="fitRide">Stamps</string>
+    <string id="fitTotal">Stamp collection</string>
+    <string id="fitUnit">stamps</string>
 </strings>

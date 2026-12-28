@@ -62,6 +62,24 @@ smaller field. They must be left at their defaults in a release.
 
 - Route to follow: nearest booth of any route, or one route.
 - Stamp radius: 30–500 m (default 100).
+- Finished before: one switch per route; its booths count as stamped (shown without a date).
+- Erase all stamps: acts once each time it is switched on.
+
+## Activity data
+
+Two session fields go into the FIT file and the Garmin Connect summary: the stamps of this
+ride and the collection total.
+
+## Try it on an Edge 840 (sideload)
+
+Download `stamprider-edge840.prg` from the GitHub release, connect the Edge by USB and copy the
+file to `GARMIN/APPS/`. After unplugging, add the Stamp Rider data field to a data screen.
+Settings and the Garmin Connect summary need the store version.
+
+## Store
+
+`store/` has the icons, six 800×1000 screenshots and the listing text (`store/LISTING.md`,
+English and Korean).
 
 ## License
 

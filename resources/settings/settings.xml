@@ -20,4 +20,46 @@
     <setting propertyKey="@Properties.radius" title="@Strings.radiusTitle" prompt="@Strings.radiusPrompt">
         <settingConfig type="numeric" min="30" max="500" errorMessage="@Strings.radiusError" />
     </setting>
+    <setting propertyKey="@Properties.done1" title="@Strings.d1">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.done2" title="@Strings.d2">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.done3" title="@Strings.d3">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.done4" title="@Strings.d4">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.done5" title="@Strings.d5">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.done6" title="@Strings.d6">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.done7" title="@Strings.d7">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.done8" title="@Strings.d8">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.done9" title="@Strings.d9">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.done10" title="@Strings.d10">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.done11" title="@Strings.d11">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.done12" title="@Strings.d12">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.done13" title="@Strings.d13">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.eraseStamps" title="@Strings.eraseTitle">
+        <settingConfig type="boolean" />
+    </setting>
 </settings>
