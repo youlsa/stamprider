@@ -8,10 +8,24 @@ stamps the booth when you ride within 100 m of it.
 Unofficial fan app for fun and personal tracking. It does not replace the official passport
 stamps or certification.
 
-## Status
+## Look
 
-Early development (0.1.0): booth table, tracking and stamping work; the look is being chosen
-from the drafts in `art/designs.png` (made by `art/designs.py`).
+Chosen from the drafts in `art/designs.png` (`art/designs.py`): passport page (B), ink-stamp
+alert (1), red booth icon (①).
+
+- **Full screen:** navy passport header with a gold arrow, the next booth and its distance;
+  below it every booth of the current route as a stamp grid. Stamped booths are worn red ink
+  stamps with the date; the booth you are heading to has a gold dot.
+- **Half screen:** header and one row of stamps around the target.
+- **Smaller fields:** header only.
+- **Stamp alert (CIQ 3.2+):** a big ink stamp on cream paper, "도장 쾅!" / "Stamped!", the
+  full booth name and the route progress.
+
+Booth names are Korean when the device language is Korean (only then does the device have
+Hangul fonts), English otherwise. Short stamp labels are in `tools/make_centers.py`.
+
+Icons: `python3 art/make_icons.py` draws the launcher icon at each device's size
+(`resources-icon-*`, monkey.jungle block) and the store icons in `store/`.
 
 ## Booth data
 
@@ -40,8 +54,9 @@ Connect IQ SDK 9.x. Targets: every Edge with Connect IQ 3.1+ and 128 KB for data
 CIQ_KEY=<store key> ./build.sh export   # store package -> bin/stamprider.iq
 ```
 
-For simulator tests, set `SHOT_LAT`, `SHOT_LON` (1/100000 degree) and `SHOT_HEADING` in
-`source/StampRiderView.mc` to pretend to be somewhere. They must be 0 in a release.
+For simulator tests, the `SHOT_*` constants at the top of `source/StampRiderView.mc` fake a
+position and heading, pre-stamp booths, force Korean names, draw the alert, or lay out as a
+smaller field. They must be left at their defaults in a release.
 
 ## Settings
 
