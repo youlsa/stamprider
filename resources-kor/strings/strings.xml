@@ -1,0 +1,21 @@
+<strings>
+    <string id="AppName">Stamp Rider</string>
+    <string id="routeTitle">안내할 노선</string>
+    <string id="routeAny">가장 가까운 인증센터 (전체 노선)</string>
+    <string id="r1">아라</string>
+    <string id="r2">한강</string>
+    <string id="r3">남한강</string>
+    <string id="r4">새재</string>
+    <string id="r5">낙동강</string>
+    <string id="r6">금강</string>
+    <string id="r7">영산강</string>
+    <string id="r8">북한강</string>
+    <string id="r9">섬진강</string>
+    <string id="r10">오천</string>
+    <string id="r11">동해안 (강원)</string>
+    <string id="r12">동해안 (경북)</string>
+    <string id="r13">제주</string>
+    <string id="radiusTitle">도장 인정 거리 (m)</string>
+    <string id="radiusPrompt">인증센터에 이 거리 안으로 들어가면 도장을 받습니다. 기본값: 100</string>
+    <string id="radiusError">30~500 사이로 입력하세요</string>
+</strings>

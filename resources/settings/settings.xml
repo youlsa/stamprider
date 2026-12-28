@@ -1,0 +1,23 @@
+<settings>
+    <setting propertyKey="@Properties.route" title="@Strings.routeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.routeAny</listEntry>
+            <listEntry value="1">@Strings.r1</listEntry>
+            <listEntry value="2">@Strings.r2</listEntry>
+            <listEntry value="3">@Strings.r3</listEntry>
+            <listEntry value="4">@Strings.r4</listEntry>
+            <listEntry value="5">@Strings.r5</listEntry>
+            <listEntry value="6">@Strings.r6</listEntry>
+            <listEntry value="7">@Strings.r7</listEntry>
+            <listEntry value="8">@Strings.r8</listEntry>
+            <listEntry value="9">@Strings.r9</listEntry>
+            <listEntry value="10">@Strings.r10</listEntry>
+            <listEntry value="11">@Strings.r11</listEntry>
+            <listEntry value="12">@Strings.r12</listEntry>
+            <listEntry value="13">@Strings.r13</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.radius" title="@Strings.radiusTitle" prompt="@Strings.radiusPrompt">
+        <settingConfig type="numeric" min="30" max="500" errorMessage="@Strings.radiusError" />
+    </setting>
+</settings>

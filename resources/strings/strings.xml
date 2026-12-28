@@ -1,0 +1,21 @@
+<strings>
+    <string id="AppName">Stamp Rider</string>
+    <string id="routeTitle">Route to follow</string>
+    <string id="routeAny">Nearest booth (any route)</string>
+    <string id="r1">Ara</string>
+    <string id="r2">Hangang</string>
+    <string id="r3">Namhangang</string>
+    <string id="r4">Saejae</string>
+    <string id="r5">Nakdonggang</string>
+    <string id="r6">Geumgang</string>
+    <string id="r7">Yeongsangang</string>
+    <string id="r8">Bukhangang</string>
+    <string id="r9">Seomjingang</string>
+    <string id="r10">Ocheon</string>
+    <string id="r11">East Coast (Gangwon)</string>
+    <string id="r12">East Coast (Gyeongbuk)</string>
+    <string id="r13">Jeju</string>
+    <string id="radiusTitle">Stamp radius (m)</string>
+    <string id="radiusPrompt">How close you must ride to a booth to collect its stamp. Default: 100</string>
+    <string id="radiusError">Enter 30 to 500</string>
+</strings>

@@ -1,0 +1,6 @@
+<properties>
+    <!-- 0 = nearest booth of any route, 1..13 = route in Centers.ROUTE_* order -->
+    <property id="route" type="number">0</property>
+    <!-- metres from a booth that count as a visit -->
+    <property id="radius" type="number">100</property>
+</properties>

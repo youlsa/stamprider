@@ -1,0 +1,1124 @@
+{
+ "source": "행정안전부_자전거길 DB, data.go.kr 3038533 (이용허락범위 제한 없음)",
+ "routes": [
+  {
+   "key": "ara",
+   "ko": "아라",
+   "en": "Ara",
+   "booths": [
+    0,
+    1
+   ]
+  },
+  {
+   "key": "hangang",
+   "ko": "한강",
+   "en": "Hangang",
+   "booths": [
+    1,
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "key": "namhan",
+   "ko": "남한강",
+   "en": "Namhangang",
+   "booths": [
+    5,
+    8,
+    9,
+    10,
+    11,
+    7,
+    15,
+    6
+   ]
+  },
+  {
+   "key": "saejae",
+   "ko": "새재",
+   "en": "Saejae",
+   "booths": [
+    15,
+    14,
+    13,
+    12,
+    17
+   ]
+  },
+  {
+   "key": "nakdong",
+   "ko": "낙동강",
+   "en": "Nakdonggang",
+   "booths": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ]
+  },
+  {
+   "key": "geum",
+   "ko": "금강",
+   "en": "Geumgang",
+   "booths": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+   ]
+  },
+  {
+   "key": "yeongsan",
+   "ko": "영산강",
+   "en": "Yeongsangang",
+   "booths": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+   ]
+  },
+  {
+   "key": "bukhan",
+   "ko": "북한강",
+   "en": "Bukhangang",
+   "booths": [
+    41,
+    42,
+    43,
+    44
+   ]
+  },
+  {
+   "key": "seomjin",
+   "ko": "섬진강",
+   "en": "Seomjingang",
+   "booths": [
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ]
+  },
+  {
+   "key": "ocheon",
+   "ko": "오천",
+   "en": "Ocheon",
+   "booths": [
+    53,
+    54,
+    57,
+    55,
+    56
+   ]
+  },
+  {
+   "key": "eastgw",
+   "ko": "동해안(강원)",
+   "en": "East Coast Gangwon",
+   "booths": [
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    69,
+    64,
+    65,
+    66,
+    67,
+    68
+   ]
+  },
+  {
+   "key": "eastgb",
+   "ko": "동해안(경북)",
+   "en": "East Coast Gyeongbuk",
+   "booths": [
+    74,
+    73,
+    72,
+    71,
+    70
+   ]
+  },
+  {
+   "key": "jeju",
+   "ko": "제주",
+   "en": "Jeju",
+   "booths": [
+    84,
+    83,
+    82,
+    81,
+    80,
+    79,
+    78,
+    77,
+    76,
+    75
+   ]
+  }
+ ],
+ "booths": [
+  {
+   "id": 0,
+   "ko": "아라서해갑문",
+   "en": "Ara West Sea Lock",
+   "lat": 37.557123,
+   "lon": 126.603674,
+   "routes": [
+    "ara"
+   ],
+   "off_route_km": 0.03
+  },
+  {
+   "id": 1,
+   "ko": "아라한강갑문",
+   "en": "Ara Hangang Lock",
+   "lat": 37.598793,
+   "lon": 126.800376,
+   "routes": [
+    "ara",
+    "hangang"
+   ],
+   "off_route_km": 0.03
+  },
+  {
+   "id": 2,
+   "ko": "광나루자전거공원",
+   "en": "Gwangnaru",
+   "lat": 37.546522,
+   "lon": 127.120266,
+   "routes": [
+    "hangang"
+   ],
+   "off_route_km": 0.09
+  },
+  {
+   "id": 3,
+   "ko": "뚝섬전망콤플렉스",
+   "en": "Ttukseom",
+   "lat": 37.532116,
+   "lon": 127.060155,
+   "routes": [
+    "hangang"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 4,
+   "ko": "여의도서울마리나",
+   "en": "Yeouido",
+   "lat": 37.518139,
+   "lon": 126.945296,
+   "routes": [
+    "hangang"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 5,
+   "ko": "능내역",
+   "en": "Neungnae Station",
+   "lat": 37.522477,
+   "lon": 127.295039,
+   "routes": [
+    "namhan"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 6,
+   "ko": "충주댐",
+   "en": "Chungju Dam",
+   "lat": 37.011147,
+   "lon": 127.978607,
+   "routes": [
+    "namhan"
+   ],
+   "off_route_km": 0.1
+  },
+  {
+   "id": 7,
+   "ko": "비내섬",
+   "en": "Binaeseom",
+   "lat": 37.110357,
+   "lon": 127.809464,
+   "routes": [
+    "namhan"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 8,
+   "ko": "양평군립미술관",
+   "en": "Yangpyeong Art Museum",
+   "lat": 37.498263,
+   "lon": 127.484805,
+   "routes": [
+    "namhan"
+   ],
+   "off_route_km": 0.05
+  },
+  {
+   "id": 9,
+   "ko": "이포보",
+   "en": "Ipo Weir",
+   "lat": 37.407471,
+   "lon": 127.541946,
+   "routes": [
+    "namhan"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 10,
+   "ko": "여주보",
+   "en": "Yeoju Weir",
+   "lat": 37.326362,
+   "lon": 127.60519,
+   "routes": [
+    "namhan"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 11,
+   "ko": "강천보",
+   "en": "Gangcheon Weir",
+   "lat": 37.277121,
+   "lon": 127.681044,
+   "routes": [
+    "namhan"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 12,
+   "ko": "문경불정역",
+   "en": "Buljeong Station",
+   "lat": 36.655703,
+   "lon": 128.140888,
+   "routes": [
+    "saejae"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 13,
+   "ko": "이화령휴게소",
+   "en": "Ihwaryeong Pass",
+   "lat": 36.751643,
+   "lon": 128.03165,
+   "routes": [
+    "saejae"
+   ],
+   "off_route_km": 0.07
+  },
+  {
+   "id": 14,
+   "ko": "수안보온천",
+   "en": "Suanbo Hot Springs",
+   "lat": 36.848746,
+   "lon": 127.989413,
+   "routes": [
+    "saejae"
+   ],
+   "off_route_km": 0.04
+  },
+  {
+   "id": 15,
+   "ko": "충주탄금대",
+   "en": "Tangeumdae",
+   "lat": 36.989301,
+   "lon": 127.903387,
+   "routes": [
+    "saejae",
+    "namhan"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 16,
+   "ko": "안동댐",
+   "en": "Andong Dam",
+   "lat": 36.577563,
+   "lon": 128.758425,
+   "routes": [
+    "nakdong"
+   ],
+   "off_route_km": 2.09
+  },
+  {
+   "id": 17,
+   "ko": "상주상풍교",
+   "en": "Sangpung Bridge",
+   "lat": 36.498773,
+   "lon": 128.265769,
+   "routes": [
+    "nakdong",
+    "saejae"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 18,
+   "ko": "상주보",
+   "en": "Sangju Weir",
+   "lat": 36.431088,
+   "lon": 128.250262,
+   "routes": [
+    "nakdong"
+   ],
+   "off_route_km": 0.03
+  },
+  {
+   "id": 19,
+   "ko": "낙단보",
+   "en": "Nakdan Weir",
+   "lat": 36.358981,
+   "lon": 128.306576,
+   "routes": [
+    "nakdong"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 20,
+   "ko": "구미보",
+   "en": "Gumi Weir",
+   "lat": 36.237332,
+   "lon": 128.349486,
+   "routes": [
+    "nakdong"
+   ],
+   "off_route_km": 0.0
+  },
+  {
+   "id": 21,
+   "ko": "칠곡보",
+   "en": "Chilgok Weir",
+   "lat": 36.015324,
+   "lon": 128.400804,
+   "routes": [
+    "nakdong"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 22,
+   "ko": "강정고령보",
+   "en": "Gangjeong-Goryeong Weir",
+   "lat": 35.841988,
+   "lon": 128.462659,
+   "routes": [
+    "nakdong"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 23,
+   "ko": "달성보",
+   "en": "Dalseong Weir",
+   "lat": 35.737015,
+   "lon": 128.419166,
+   "routes": [
+    "nakdong"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 24,
+   "ko": "합천창녕보",
+   "en": "Hapcheon-Changnyeong Weir",
+   "lat": 35.590855,
+   "lon": 128.361597,
+   "routes": [
+    "nakdong"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 25,
+   "ko": "창녕함안보",
+   "en": "Changnyeong-Haman Weir",
+   "lat": 35.377212,
+   "lon": 128.550786,
+   "routes": [
+    "nakdong"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 26,
+   "ko": "양산물문화관",
+   "en": "Yangsan Water Center",
+   "lat": 35.315694,
+   "lon": 128.974279,
+   "routes": [
+    "nakdong"
+   ],
+   "off_route_km": 0.0
+  },
+  {
+   "id": 27,
+   "ko": "낙동강하구둑",
+   "en": "Nakdong Estuary Bank",
+   "lat": 35.108412,
+   "lon": 128.94795,
+   "routes": [
+    "nakdong"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 28,
+   "ko": "대청댐",
+   "en": "Daecheong Dam",
+   "lat": 36.474368,
+   "lon": 127.482124,
+   "routes": [
+    "geum"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 29,
+   "ko": "세종보",
+   "en": "Sejong Weir",
+   "lat": 36.476791,
+   "lon": 127.260002,
+   "routes": [
+    "geum"
+   ],
+   "off_route_km": 0.05
+  },
+  {
+   "id": 30,
+   "ko": "공주보",
+   "en": "Gongju Weir",
+   "lat": 36.46044,
+   "lon": 127.100356,
+   "routes": [
+    "geum"
+   ],
+   "off_route_km": 0.0
+  },
+  {
+   "id": 31,
+   "ko": "백제보",
+   "en": "Baekje Weir",
+   "lat": 36.31736,
+   "lon": 126.942106,
+   "routes": [
+    "geum"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 32,
+   "ko": "익산성당포구",
+   "en": "Iksan Seongdang Port",
+   "lat": 36.130959,
+   "lon": 126.921925,
+   "routes": [
+    "geum"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 33,
+   "ko": "금강하구둑",
+   "en": "Geum Estuary Bank",
+   "lat": 36.020632,
+   "lon": 126.764563,
+   "routes": [
+    "geum"
+   ],
+   "off_route_km": 0.0
+  },
+  {
+   "id": 34,
+   "ko": "담양댐",
+   "en": "Damyang Dam",
+   "lat": 35.371268,
+   "lon": 127.018218,
+   "routes": [
+    "yeongsan"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 35,
+   "ko": "메타세쿼이아길",
+   "en": "Metasequoia Road",
+   "lat": 35.331893,
+   "lon": 127.016904,
+   "routes": [
+    "yeongsan"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 36,
+   "ko": "담양대나무숲",
+   "en": "Damyang Bamboo Forest",
+   "lat": 35.247239,
+   "lon": 126.891879,
+   "routes": [
+    "yeongsan"
+   ],
+   "off_route_km": 0.0
+  },
+  {
+   "id": 37,
+   "ko": "승촌보",
+   "en": "Seungchon Weir",
+   "lat": 35.065313,
+   "lon": 126.761406,
+   "routes": [
+    "yeongsan"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 38,
+   "ko": "죽산보",
+   "en": "Juksan Weir",
+   "lat": 34.970796,
+   "lon": 126.626407,
+   "routes": [
+    "yeongsan"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 39,
+   "ko": "느러지전망관람대",
+   "en": "Neureoji Observatory",
+   "lat": 34.914787,
+   "lon": 126.541622,
+   "routes": [
+    "yeongsan"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 40,
+   "ko": "영산하구둑",
+   "en": "Yeongsan Estuary Bank",
+   "lat": 34.801968,
+   "lon": 126.445741,
+   "routes": [
+    "yeongsan"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 41,
+   "ko": "밝은광장",
+   "en": "Balgeun Square",
+   "lat": 37.553293,
+   "lon": 127.312775,
+   "routes": [
+    "bukhan"
+   ],
+   "off_route_km": 0.07
+  },
+  {
+   "id": 42,
+   "ko": "샛터삼거리",
+   "en": "Saetteo Junction",
+   "lat": 37.66237,
+   "lon": 127.370455,
+   "routes": [
+    "bukhan"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 43,
+   "ko": "경강교",
+   "en": "Gyeonggang Bridge",
+   "lat": 37.820853,
+   "lon": 127.519473,
+   "routes": [
+    "bukhan"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 44,
+   "ko": "신매대교",
+   "en": "Sinmae Bridge",
+   "lat": 37.92046,
+   "lon": 127.713053,
+   "routes": [
+    "bukhan"
+   ],
+   "off_route_km": 0.04
+  },
+  {
+   "id": 45,
+   "ko": "섬진강댐",
+   "en": "Seomjin Dam",
+   "lat": 35.520736,
+   "lon": 127.14955,
+   "routes": [
+    "seomjin"
+   ],
+   "off_route_km": 0.14
+  },
+  {
+   "id": 46,
+   "ko": "장군목",
+   "en": "Janggunmok",
+   "lat": 35.460501,
+   "lon": 127.201459,
+   "routes": [
+    "seomjin"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 47,
+   "ko": "향가유원지",
+   "en": "Hyangga Resort",
+   "lat": 35.338562,
+   "lon": 127.188516,
+   "routes": [
+    "seomjin"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 48,
+   "ko": "횡탄정",
+   "en": "Hoengtanjeong",
+   "lat": 35.303717,
+   "lon": 127.328027,
+   "routes": [
+    "seomjin"
+   ],
+   "off_route_km": 0.0
+  },
+  {
+   "id": 49,
+   "ko": "사성암",
+   "en": "Saseongam",
+   "lat": 35.182305,
+   "lon": 127.469612,
+   "routes": [
+    "seomjin"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 50,
+   "ko": "남도대교",
+   "en": "Namdo Bridge",
+   "lat": 35.185527,
+   "lon": 127.621113,
+   "routes": [
+    "seomjin"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 51,
+   "ko": "매화마을",
+   "en": "Maehwa Village",
+   "lat": 35.079934,
+   "lon": 127.717136,
+   "routes": [
+    "seomjin"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 52,
+   "ko": "배알도수변공원",
+   "en": "Baealdo Park",
+   "lat": 34.959737,
+   "lon": 127.761676,
+   "routes": [
+    "seomjin"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 53,
+   "ko": "행촌교차로",
+   "en": "Haengchon Junction",
+   "lat": 36.765973,
+   "lon": 128.000585,
+   "routes": [
+    "ocheon"
+   ],
+   "off_route_km": 0.18
+  },
+  {
+   "id": 54,
+   "ko": "괴강교",
+   "en": "Goegang Bridge",
+   "lat": 36.803981,
+   "lon": 127.822682,
+   "routes": [
+    "ocheon"
+   ],
+   "off_route_km": 0.03
+  },
+  {
+   "id": 55,
+   "ko": "무심천교",
+   "en": "Musimcheon Bridge",
+   "lat": 36.678731,
+   "lon": 127.44859,
+   "routes": [
+    "ocheon"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 56,
+   "ko": "합강공원",
+   "en": "Hapgang Park",
+   "lat": 36.517485,
+   "lon": 127.321125,
+   "routes": [
+    "ocheon"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 57,
+   "ko": "백로공원",
+   "en": "Baengno Park",
+   "lat": 36.78744,
+   "lon": 127.583011,
+   "routes": [
+    "ocheon"
+   ],
+   "off_route_km": 0.05
+  },
+  {
+   "id": 58,
+   "ko": "통일전망대",
+   "en": "Unification Observatory",
+   "lat": 38.51488,
+   "lon": 128.41807,
+   "routes": [
+    "eastgw"
+   ],
+   "off_route_km": 0.03
+  },
+  {
+   "id": 59,
+   "ko": "북천철교",
+   "en": "Bukcheon Rail Bridge",
+   "lat": 38.401352,
+   "lon": 128.474223,
+   "routes": [
+    "eastgw"
+   ],
+   "off_route_km": 0.07
+  },
+  {
+   "id": 60,
+   "ko": "봉포해변",
+   "en": "Bongpo Beach",
+   "lat": 38.240572,
+   "lon": 128.575064,
+   "routes": [
+    "eastgw"
+   ],
+   "off_route_km": 0.0
+  },
+  {
+   "id": 61,
+   "ko": "영금정",
+   "en": "Yeonggeumjeong",
+   "lat": 38.213598,
+   "lon": 128.601006,
+   "routes": [
+    "eastgw"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 62,
+   "ko": "동호해변",
+   "en": "Dongho Beach",
+   "lat": 38.061977,
+   "lon": 128.679539,
+   "routes": [
+    "eastgw"
+   ],
+   "off_route_km": 0.04
+  },
+  {
+   "id": 63,
+   "ko": "지경공원",
+   "en": "Jigyeong Park",
+   "lat": 37.918352,
+   "lon": 128.808108,
+   "routes": [
+    "eastgw"
+   ],
+   "off_route_km": 0.03
+  },
+  {
+   "id": 64,
+   "ko": "정동진",
+   "en": "Jeongdongjin",
+   "lat": 37.687599,
+   "lon": 129.038011,
+   "routes": [
+    "eastgw"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 65,
+   "ko": "망상해변",
+   "en": "Mangsang Beach",
+   "lat": 37.589993,
+   "lon": 129.094024,
+   "routes": [
+    "eastgw"
+   ],
+   "off_route_km": 0.05
+  },
+  {
+   "id": 66,
+   "ko": "추암촛대바위",
+   "en": "Chuam Candlestick Rock",
+   "lat": 37.476205,
+   "lon": 129.160064,
+   "routes": [
+    "eastgw"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 67,
+   "ko": "한재공원",
+   "en": "Hanjae Park",
+   "lat": 37.418707,
+   "lon": 129.196186,
+   "routes": [
+    "eastgw"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 68,
+   "ko": "임원",
+   "en": "Imwon",
+   "lat": 37.222447,
+   "lon": 129.339024,
+   "routes": [
+    "eastgw"
+   ],
+   "off_route_km": 0.04
+  },
+  {
+   "id": 69,
+   "ko": "경포해변",
+   "en": "Gyeongpo Beach",
+   "lat": 37.805235,
+   "lon": 128.907411,
+   "routes": [
+    "eastgw"
+   ],
+   "off_route_km": 0.03
+  },
+  {
+   "id": 70,
+   "ko": "해맞이공원",
+   "en": "Haemaji Park",
+   "lat": 36.42848,
+   "lon": 129.434642,
+   "routes": [
+    "eastgb"
+   ],
+   "off_route_km": 0.0
+  },
+  {
+   "id": 71,
+   "ko": "고래불해변",
+   "en": "Goraebul Beach",
+   "lat": 36.600508,
+   "lon": 129.41206,
+   "routes": [
+    "eastgb"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 72,
+   "ko": "월송정",
+   "en": "Wolsongjeong",
+   "lat": 36.744085,
+   "lon": 129.462149,
+   "routes": [
+    "eastgb"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 73,
+   "ko": "망양휴계소",
+   "en": "Mangyang Rest Area",
+   "lat": 36.87225,
+   "lon": 129.420715,
+   "routes": [
+    "eastgb"
+   ],
+   "off_route_km": 0.0
+  },
+  {
+   "id": 74,
+   "ko": "울진은어다리",
+   "en": "Uljin Eoneo Bridge",
+   "lat": 36.976821,
+   "lon": 129.407115,
+   "routes": [
+    "eastgb"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 75,
+   "ko": "다락쉼터",
+   "en": "Darak Rest Area",
+   "lat": 33.469471,
+   "lon": 126.340118,
+   "routes": [
+    "jeju"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 76,
+   "ko": "해거름마을공원",
+   "en": "Haegeoreum Park",
+   "lat": 33.369871,
+   "lon": 126.206496,
+   "routes": [
+    "jeju"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 77,
+   "ko": "송악산",
+   "en": "Songaksan",
+   "lat": 33.206698,
+   "lon": 126.289424,
+   "routes": [
+    "jeju"
+   ],
+   "off_route_km": 0.03
+  },
+  {
+   "id": 78,
+   "ko": "법환바당",
+   "en": "Beophwan Badang",
+   "lat": 33.235906,
+   "lon": 126.515113,
+   "routes": [
+    "jeju"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 79,
+   "ko": "쇠소깍",
+   "en": "Soesokkak",
+   "lat": 33.252301,
+   "lon": 126.623281,
+   "routes": [
+    "jeju"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 80,
+   "ko": "표선해변",
+   "en": "Pyoseon Beach",
+   "lat": 33.325435,
+   "lon": 126.840771,
+   "routes": [
+    "jeju"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 81,
+   "ko": "성산일출봉",
+   "en": "Seongsan Ilchulbong",
+   "lat": 33.468673,
+   "lon": 126.924372,
+   "routes": [
+    "jeju"
+   ],
+   "off_route_km": 0.03
+  },
+  {
+   "id": 82,
+   "ko": "김녕성세기해변",
+   "en": "Gimnyeong Beach",
+   "lat": 33.556855,
+   "lon": 126.759834,
+   "routes": [
+    "jeju"
+   ],
+   "off_route_km": 0.01
+  },
+  {
+   "id": 83,
+   "ko": "함덕서우봉해변",
+   "en": "Hamdeok Beach",
+   "lat": 33.544168,
+   "lon": 126.672607,
+   "routes": [
+    "jeju"
+   ],
+   "off_route_km": 0.02
+  },
+  {
+   "id": 84,
+   "ko": "용두암",
+   "en": "Yongduam",
+   "lat": 33.51522,
+   "lon": 126.511121,
+   "routes": [
+    "jeju"
+   ],
+   "off_route_km": 0.04
+  }
+ ]
+}
