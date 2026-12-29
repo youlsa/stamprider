@@ -21,6 +21,14 @@ const SHOT_GOT = [] as Array<Number>;
 const SHOT_ALERT = -1;         // >= 0: draw the stamp alert for this booth instead of the page
 const SHOT_KOREAN = 0;         // 1: show Korean names whatever the device language
 const SHOT_FIELD_H = 0;        // > 0: lay out as a field this many pixels tall (top of the screen)
+const SHOT_MODE = 0;           // 1: always the summary page, 2: always the navigation page
+const SHOT_TIMER = 0;          // 1: act as if the ride timer runs
+const SHOT_GPS_OFF = 0;        // > 0: with SHOT_LAT, lose the fix this many ms after start
+
+// How long the summary stays up: counted down once the ride timer runs and GPS has a fix,
+// and after a stamp
+const SUMMARY_START_MS = 10000;
+const SUMMARY_STAMP_MS = 12000;
 
 // Passport look
 const C_NAVY = 0x203663;
@@ -31,9 +39,13 @@ const C_EMPTY = 0xC8B9A0;      // dashed circle of a booth not stamped yet
 const C_EMPTY_TEXT = 0xA8987E;
 const C_SUB = 0x786450;
 
-// Stamp Rider data field: a passport page. The navy header points to the nearest booth not
-// stamped yet; below it are the stamps of the current route. Riding within the stamp radius
-// of a booth stamps it, with an ink-stamp alert.
+// Stamp Rider data field: a passport page with two faces.
+// Summary: stamps collected so far and every route's progress. Shown until the ride timer
+// runs with a GPS fix plus a short countdown, and for a while after each stamp. Once the
+// navigation page is up it stays during the ride, even when GPS drops out.
+// Navigation: a big arrow and distance to the nearest booth not stamped yet, with a row of
+// the current route's stamps. Riding within the stamp radius of a booth stamps it, with an
+// ink-stamp alert.
 class StampRiderView extends WatchUi.DataField {
 
     hidden var mTracker as StampTracker;
@@ -44,6 +56,10 @@ class StampRiderView extends WatchUi.DataField {
     hidden var mRideStamps = 0;     // booths stamped during this activity
     hidden var mRideField = null;   // FIT session fields (null where not supported)
     hidden var mTotalField = null;
+    hidden var mNavAt = 0;          // System.getTimer() at which the countdown ends, 0 = not counting
+    hidden var mNavStarted = false; // navigation page reached in this ride
+    hidden var mStartMs = System.getTimer();   // debug: SHOT_GPS_OFF
+    hidden var mSummaryUntil = 0;   // System.getTimer() until which the summary is shown
 
     function initialize() {
         DataField.initialize();
@@ -107,8 +123,34 @@ class StampRiderView extends WatchUi.DataField {
     }
 
     function compute(info as Activity.Info) as Void {
+        var timer = (SHOT_TIMER == 1) ? 1000 : ((info.timerTime != null) ? info.timerTime as Number : 0);
+        if (timer <= 0) {
+            // no ride running (or a new one): start over with the summary
+            mNavStarted = false;
+            mNavAt = 0;
+        }
+        locate(info);
+        if (!mNavStarted) {
+            if (timer > 0 && mHasFix && mTracker.target >= 0) {
+                var now = System.getTimer();
+                if (mNavAt == 0) {
+                    mNavAt = now + SUMMARY_START_MS;
+                } else if (now >= mNavAt) {
+                    mNavStarted = true;
+                }
+            } else {
+                mNavAt = 0;     // lost the fix during the countdown: count again from the top
+            }
+        }
+    }
+
+    hidden function locate(info as Activity.Info) as Void {
         var lat;
         var lon;
+        if (SHOT_LAT != 0 && SHOT_GPS_OFF > 0 && System.getTimer() - mStartMs > SHOT_GPS_OFF) {
+            mHasFix = false;
+            return;
+        }
         if (SHOT_LAT != 0) {
             lat = SHOT_LAT;
             lon = SHOT_LON;
@@ -137,7 +179,26 @@ class StampRiderView extends WatchUi.DataField {
             mRideStamps++;
             updateFit();
             celebrate(stamped);
+            mSummaryUntil = System.getTimer() + SUMMARY_STAMP_MS;
         }
+    }
+
+    hidden function showSummary() as Boolean {
+        if (SHOT_MODE != 0) {
+            return SHOT_MODE == 1;
+        }
+        return !mNavStarted || mTracker.target < 0 || System.getTimer() < mSummaryUntil;
+    }
+
+    hidden function routesDone() as Number {
+        var n = 0;
+        for (var r = 0; r < Centers.ROUTE_BOOTHS.size(); r++) {
+            var p = mTracker.routeProgress(r);
+            if (p[0] == p[1]) {
+                n++;
+            }
+        }
+        return n;
     }
 
     // ------------------------------------------------------------------ text helpers
@@ -152,6 +213,10 @@ class StampRiderView extends WatchUi.DataField {
 
     hidden function routeName(r as Number) as String {
         return mKorean ? Centers.ROUTE_KO[r] : Centers.ROUTE_EN[r];
+    }
+
+    hidden function routeShort(r as Number) as String {
+        return mKorean ? Centers.ROUTE_SHORT_KO[r] : Centers.ROUTE_SHORT_EN[r];
     }
 
     static function distanceText(m as Float) as String {
@@ -238,54 +303,186 @@ class StampRiderView extends WatchUi.DataField {
         dc.setColor(C_CREAM, C_CREAM);
         dc.fillRectangle(0, 0, w, h);
 
-        // full page when taller than wide, header + one row of stamps in a half field,
+        // full page when taller than wide, header + a strip below it in a half field,
         // header only in smaller fields
-        var hh;
-        if (h > w) {
-            hh = (h * 0.33).toNumber();
-        } else if (h * 100 > w * 45) {
-            hh = (h * 0.56).toNumber();
-        } else {
-            hh = h;
+        var full = h > w;
+        var half = !full && h * 100 > w * 45;
+        if (showSummary()) {
+            var hh = full ? (h * 0.30).toNumber() : (half ? (h * 0.56).toNumber() : h);
+            drawSummaryHeader(dc, w, hh);
+            if (full) {
+                drawRouteList(dc, (hh + h * 0.02).toNumber(), w, h);
+            } else if (half) {
+                drawRouteDots(dc, hh, w, h);
+            }
+            return;
         }
-        drawHeader(dc, w, hh);
 
+        var hh = full ? (h * 0.58).toNumber() : (half ? (h * 0.56).toNumber() : h);
+        drawHeader(dc, w, hh);
         var r = mTracker.shownRoute;
-        if (h > w) {
+        if (full) {
             var p = mTracker.routeProgress(r);
             var title = mKorean
-                ? routeName(r) + " 자전거길  " + p[0] + "/" + p[1] + "   전체 " + mTracker.totalGot() + "/" + Centers.COUNT
-                : routeName(r) + "  " + p[0] + "/" + p[1] + "   total " + mTracker.totalGot() + "/" + Centers.COUNT;
-            var top = hh + (h - hh) * 0.11;
-            var f = fit(dc, title, [Graphics.FONT_TINY, Graphics.FONT_XTINY], w * 0.94, h * 0.06);
+                ? routeName(r) + " 자전거길  " + p[0] + "/" + p[1]
+                : routeName(r) + "  " + p[0] + "/" + p[1];
+            var top = hh + (h - hh) * 0.13;
+            var f = fit(dc, title, [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], w * 0.94, h * 0.06);
             dc.setColor(C_SUB, Graphics.COLOR_TRANSPARENT);
             dc.drawText(w / 2, top, f, title, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-            drawGrid(dc, r, 0, (top + h * 0.04).toNumber(), w, h);
-        } else if (hh < h) {
+            drawRow(dc, r, (top + h * 0.03).toNumber(), w, h);
+        } else if (half) {
             drawRow(dc, r, hh, w, h);
         }
+    }
+
+    // Navy header of the summary: stamps so far, routes finished.
+    hidden function drawSummaryHeader(dc as Graphics.Dc, w as Number, hh as Number) as Void {
+        dc.setColor(C_NAVY, C_NAVY);
+        dc.fillRectangle(0, 0, w, hh);
+        var got = mTracker.totalGot();
+        var line1 = (got >= Centers.COUNT) ? (mKorean ? "모든 도장 완료!" : "All stamped!")
+            : (mKorean ? "지금까지 받은 도장" : "Stamps so far");
+        var count = got + "/" + Centers.COUNT;
+        var routes = (mKorean ? "완주 " : "Routes ") + routesDone() + "/" + Centers.ROUTE_BOOTHS.size();
+        var x = w * 0.06;
+        var tw = w * 0.88;
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        var f1 = fit(dc, line1, [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], tw * 0.80, hh * 0.24);
+        // top right: GPS not found yet, or seconds left before the navigation page
+        var note = null;
+        if (!mHasFix) {
+            note = mKorean ? "GPS 찾는 중" : "Finding GPS";
+        } else if (mNavAt != 0 && !mNavStarted) {
+            var left = (mNavAt - System.getTimer() + 999) / 1000;
+            note = ((left > 0) ? left : 1).toString();
+        }
+        if (note != null) {
+            var fnote = fit(dc, note, [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], tw * 0.40, hh * 0.22);
+            dc.setColor(C_GOLD, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w - x, hh * 0.28, fnote, note, Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            f1 = fit(dc, line1, [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY],
+                tw - dc.getTextWidthInPixels(note, fnote) - w * 0.04, hh * 0.24);
+        }
+        dc.drawText(x, hh * 0.28, f1, line1, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        var fr = fit(dc, routes, [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY], tw * 0.45, hh * 0.24);
+        var rw = dc.getTextWidthInPixels(routes, fr);
+        var f2 = fit(dc, count, [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY], tw - rw - w * 0.04, hh * 0.44);
+        dc.drawText(x, hh * 0.68, f2, count, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.setColor(C_GOLD, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w - x, hh * 0.68, fr, routes, Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // Every route in two columns: badge, short name, stamps of the route.
+    hidden function drawRouteList(dc as Graphics.Dc, y0 as Number, w as Number, h as Number) as Void {
+        var n = Centers.ROUTE_BOOTHS.size();
+        var rows = (n + 1) / 2;
+        var ch = (h - y0).toFloat() / rows;
+        var cw = w / 2.0;
+        var d = ch * 0.72;
+        if (d > cw * 0.30) {
+            d = cw * 0.30;
+        }
+        // one font for every name, the largest that fits
+        var fonts = [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY];
+        var best = 0;
+        for (var r = 0; r < n; r++) {
+            var t = routeShort(r) + " 00/00";
+            while (best < fonts.size() - 1) {
+                var dim = dc.getTextDimensions(t, fonts[best]);
+                if (dim[0] <= cw - d - w * 0.07 && dim[1] * 0.8 <= ch * 0.72) {
+                    break;
+                }
+                best++;
+            }
+        }
+        var f = fonts[best];
+        for (var r = 0; r < n; r++) {
+            var col = r / rows;
+            var row = r % rows;
+            var cx = col * cw + w * 0.03 + d / 2;
+            var cy = y0 + ch * (row + 0.5);
+            var p = mTracker.routeProgress(r);
+            drawBadge(dc, cx, cy, d, p[0], p[1]);
+            var done = p[0] == p[1];
+            dc.setColor(done ? C_INK : C_NAVY, Graphics.COLOR_TRANSPARENT);
+            var tx = cx + d / 2 + w * 0.02;
+            dc.drawText(tx, cy, f, routeShort(r), Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+            dc.setColor(done ? C_INK : C_SUB, Graphics.COLOR_TRANSPARENT);
+            dc.drawText((col + 1) * cw - w * 0.03, cy, f, p[0] + "/" + p[1], Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
+    }
+
+    // A row of route badges, for half-height fields.
+    hidden function drawRouteDots(dc as Graphics.Dc, y0 as Number, w as Number, h as Number) as Void {
+        var n = Centers.ROUTE_BOOTHS.size();
+        var step = w.toFloat() / n;
+        var d = (h - y0) * 0.70;
+        if (d > step * 0.86) {
+            d = step * 0.86;
+        }
+        for (var r = 0; r < n; r++) {
+            var p = mTracker.routeProgress(r);
+            drawBadge(dc, step * (r + 0.5), y0 + (h - y0) / 2.0, d, p[0], p[1]);
+        }
+    }
+
+    // A route's badge: a red stamp when finished, otherwise a pale ring with the share of
+    // stamps collected drawn over it in red.
+    hidden function drawBadge(dc as Graphics.Dc, cx as Numeric, cy as Numeric, d as Numeric, got as Number, all as Number) as Void {
+        var pw = (d / 9).toNumber();
+        if (pw < 2) {
+            pw = 2;
+        }
+        var r = d / 2 - pw / 2;
+        if (got >= all) {
+            dc.setColor(C_INK, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(cx, cy, d / 2);
+            dc.setColor(C_CREAM, Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(pw);
+            // check mark
+            dc.drawLine(cx - d * 0.22, cy, cx - d * 0.05, cy + d * 0.17);
+            dc.drawLine(cx - d * 0.05, cy + d * 0.17, cx + d * 0.24, cy - d * 0.16);
+            dc.setPenWidth(1);
+            return;
+        }
+        dc.setColor(C_EMPTY, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(pw);
+        dc.drawCircle(cx, cy, r);
+        if (got > 0) {
+            var deg = 360 * got / all;
+            dc.setColor(C_INK, Graphics.COLOR_TRANSPARENT);
+            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 90, 90 - deg);
+        }
+        dc.setPenWidth(1);
     }
 
     hidden function drawHeader(dc as Graphics.Dc, w as Number, hh as Number) as Void {
         dc.setColor(C_NAVY, C_NAVY);
         dc.fillRectangle(0, 0, w, hh);
-        var tx = w * 0.33;
-        var tw = w * 0.64;
+        var tx = w * 0.36;
+        var tw = w * 0.61;
         var line1;
         var line2;
-        if (mTracker.target < 0) {
+        var all = mTracker.totalGot() >= Centers.COUNT;
+        if (all) {
             line1 = mKorean ? "모든 도장 완료!" : "All stamped!";
             line2 = mTracker.totalGot() + "/" + Centers.COUNT;
+        } else if (mTracker.target < 0) {
+            line1 = mKorean ? "지금까지 받은 도장" : "Stamps so far";
+            line2 = mTracker.totalGot() + "/" + Centers.COUNT;
         } else if (!mHasFix) {
-            line1 = mKorean ? "GPS 기다리는 중" : "Waiting for GPS";
-            line2 = "- - -";
+            // GPS dropped out during the ride: keep the booth, no arrow or distance
+            line1 = name(mTracker.target);
+            line2 = mKorean ? "GPS 찾는 중" : "Finding GPS";
         } else {
             line1 = name(mTracker.target);
             line2 = distanceText(mTracker.distance);
-            var size = (hh * 0.30 < w * 0.12) ? hh * 0.30 : w * 0.12;
-            drawArrow(dc, w * 0.17, hh * 0.52, size, mTracker.bearing - mHeading);
+            var size = (hh * 0.30 < w * 0.15) ? hh * 0.30 : w * 0.15;
+            drawArrow(dc, w * 0.18, hh * 0.56, size, mTracker.bearing - mHeading);
         }
-        if (mTracker.target < 0 || !mHasFix) {
+        if (all || mTracker.target < 0 || !mHasFix) {
             tx = w * 0.06;
             tw = w * 0.88;
         }
@@ -327,32 +524,14 @@ class StampRiderView extends WatchUi.DataField {
         dc.fillPolygon(poly);
     }
 
-    // All stamps of a route in a grid filling x0..x1, y0..y1.
-    hidden function drawGrid(dc as Graphics.Dc, r as Number, x0 as Number, y0 as Number, x1 as Number, y1 as Number) as Void {
-        var ids = Centers.ROUTE_BOOTHS[r];
-        var n = ids.size();
-        var cols = (n <= 4) ? 2 : ((n <= 9) ? 3 : 4);
-        var rows = (n + cols - 1) / cols;
-        var cw = (x1 - x0) / cols;
-        var ch = (y1 - y0) / rows;
-        var d = ((cw < ch) ? cw : ch) * 0.88;
-        var f = labelFont(dc, ids, d);
-        for (var i = 0; i < n; i++) {
-            var col = i % cols;
-            var row = i / cols;
-            // centre a short last row
-            var inRow = (row == rows - 1) ? n - row * cols : cols;
-            var cx = x0 + (x1 - x0) / 2 + (col - (inRow - 1) / 2.0) * cw;
-            var cy = y0 + ch * (row + 0.5);
-            drawStamp(dc, cx, cy, d, ids[i], f);
-        }
-    }
-
     // One row of stamps around the target, for half-height fields.
     hidden function drawRow(dc as Graphics.Dc, r as Number, y0 as Number, w as Number, h as Number) as Void {
         var ids = Centers.ROUTE_BOOTHS[r];
         var n = ids.size();
         var d = (h - y0) * 0.80;
+        if (d > w / 4.8) {
+            d = w / 4.8;
+        }
         var k = (w / (d * 1.12)).toNumber();
         if (k > n) {
             k = n;

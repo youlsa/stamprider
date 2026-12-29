@@ -48,6 +48,13 @@ ROUTES = {
     13: ("jeju", "제주", "Jeju"),
 }
 
+# Short route names for the summary page (Korean at most 4 characters)
+ROUTE_SHORT = {
+    "eastgw": ("동해강원", "E.Gangwon"), "eastgb": ("동해경북", "E.Gyeongbuk"),
+    "namhan": ("남한강", "Namhan"), "nakdong": ("낙동강", "Nakdong"), "geum": ("금강", "Geum"),
+    "yeongsan": ("영산강", "Yeongsan"), "bukhan": ("북한강", "Bukhan"), "seomjin": ("섬진강", "Seomjin"),
+}
+
 DROP = {"팔당대교", "목행교"}
 
 # First booth of each route in the stamp book's riding direction.
@@ -292,6 +299,8 @@ def main():
         "    const LABEL_EN = [" + ", ".join(mc_str(label_en(b["ko"], b["en"])) for b in out) + "] as Array<String>;",
         "    const ROUTE_KO = [" + ", ".join(mc_str(v[1]) for v in ROUTES.values()) + "] as Array<String>;",
         "    const ROUTE_EN = [" + ", ".join(mc_str(v[2]) for v in ROUTES.values()) + "] as Array<String>;",
+        "    const ROUTE_SHORT_KO = [" + ", ".join(mc_str(ROUTE_SHORT.get(v[0], v[1:])[0]) for v in ROUTES.values()) + "] as Array<String>;",
+        "    const ROUTE_SHORT_EN = [" + ", ".join(mc_str(ROUTE_SHORT.get(v[0], v[1:])[1]) for v in ROUTES.values()) + "] as Array<String>;",
         "    // booth ids of each route, in riding order",
         "    const ROUTE_BOOTHS = [",
     ]

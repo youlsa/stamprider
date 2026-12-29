@@ -15,12 +15,13 @@
 |---|---|
 | store-icon-500.png | App icon (500×500) |
 | store-icon-128.png | On-device store icon (128×128, optional) |
-| 01-stamp-rider.png | Screenshot 1: passport page (Nakdonggang) |
-| 02-next-booth.png | Screenshot 2: next booth (East Coast) |
+| 01-stamp-rider.png | Screenshot 1: summary page (stamps so far, every route) |
+| 02-next-booth.png | Screenshot 2: navigation page (next booth, Nakdonggang) |
 | 03-stamped.png | Screenshot 3: stamp alert |
 | 04-route-done.png | Screenshot 4: route finished |
 | 05-english.png | Screenshot 5: English |
 | 06-every-edge.png | Screenshot 6: Edge 1040, 540, Explore 2 |
+| screen/screen-1..6.png | Screen images: the bare Edge 840 screen (246×322), no device frame or caption: summary (Korean), navigation (Korean), stamp alert, route done, summary (English), stamp alert (English) |
 
 ---
 
@@ -39,13 +40,18 @@ honour. Stamp Rider brings that hunt to your Edge.
 
 HOW IT WORKS
 • Add Stamp Rider to a data screen.
-• It points to the nearest booth you have not stamped yet: the booth's name, the distance,
-  and an arrow relative to your direction of travel.
+• As you set off, it shows your passport: the stamps you have collected so far and the
+  progress of every route.
+• Once the ride timer runs and GPS is found, it counts down 10 seconds and points to the
+  nearest booth you have not stamped yet: the booth's name, the distance, and a big arrow relative to your direction
+  of travel.
 • Ride within 100 m of a booth and your Edge beeps and buzzes: "Stamped!"
 • Your stamps stay on the device, so your collection grows ride after ride.
 
 FEATURES
-• A passport page: the stamps of the current route, with the date you collected each one
+• A summary page: stamps so far, routes finished, and every route's progress
+• A navigation page: the next booth, with the stamps of the current route and the date you
+  collected each one
 • "Route done!" when you collect the last booth of a route
 • The stamps of each ride and your collection total in the Garmin Connect activity summary
 • All 85 booths on 13 routes are built in: no phone connection or internet needed
@@ -70,6 +76,13 @@ errors on GitHub.
 
 Source code: https://github.com/youlsa/stamprider
 
+**What's New (1.1.0):**
+• New summary page as you set off: stamps so far, routes finished, and every route's progress
+• Then a navigation page with a bigger arrow and distance to the next booth
+• The summary shows again for a few seconds after each stamp
+• Clear "Finding GPS" message and a countdown before the navigation page; during the ride
+  the navigation page stays, even in tunnels
+
 **What's New (1.0.0):**
 First release: passport page, stamp alerts, route finish, 85 booths on 13 routes, Korean and
 English.
@@ -90,13 +103,15 @@ English.
 
 이렇게 동작합니다
 • 데이터 화면에 Stamp Rider를 추가합니다.
-• 아직 도장을 찍지 않은 가장 가까운 인증센터의 이름과 거리를 보여주고, 화살표로 내 진행
-  방향 기준 방향을 알려줍니다.
+• 출발할 때는 지금까지 받은 도장 수와 노선별 진행 상황을 보여줍니다.
+• 라이딩 타이머가 돌고 GPS가 잡히면 10초를 센 뒤, 아직 도장을 찍지 않은 가장 가까운 인증센터의
+  이름과 거리를 보여주고, 큰 화살표로 내 진행 방향 기준 방향을 알려줍니다.
 • 인증센터 100m 안으로 들어가면 소리와 진동과 함께 "도장 쾅!"
 • 모은 도장은 기기에 저장되어, 탈 때마다 수집이 늘어납니다.
 
 기능
-• 여권 페이지: 지금 노선의 도장판, 찍은 도장에는 날짜까지
+• 요약 화면: 지금까지 받은 도장, 완주한 노선, 노선별 진행 상황
+• 안내 화면: 다음 인증센터와 지금 노선의 도장, 찍은 도장에는 날짜까지
 • 노선의 마지막 인증센터를 찍으면 "○○ 완주!"
 • 라이딩마다 얻은 도장 수와 모은 도장 수를 Garmin Connect 활동 요약에 기록
 • 13개 노선 85곳 인증센터 위치 내장: 휴대폰 연결이나 인터넷 없이 동작
@@ -119,6 +134,13 @@ Stamp Rider는 재미와 개인 기록을 위한 비공식 앱입니다. 인증�
 옮겨지거나 바뀐 곳이 있을 수 있습니다. 틀린 곳은 GitHub로 알려 주세요.
 
 소스 코드: https://github.com/youlsa/stamprider
+
+**새로운 기능 (1.1.0):**
+• 출발할 때 요약 화면: 지금까지 받은 도장, 완주한 노선, 노선별 진행 상황
+• 그 다음 안내 화면: 다음 인증센터까지 화살표와 거리를 더 크게
+• 도장을 찍은 뒤 몇 초 동안 요약 화면을 다시 보여줌
+• "GPS 찾는 중" 안내와 안내 화면으로 넘어가기 전 초 세기, 라이딩 중에는 터널에서도 안내
+  화면 유지
 
 **새로운 기능 (1.0.0):**
 첫 출시: 여권 페이지, 도장 알림, 노선 완주, 13개 노선 85곳 인증센터, 한국어·영어 지원.

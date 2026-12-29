@@ -13,11 +13,21 @@ stamps or certification.
 Chosen from the drafts in `art/designs.png` (`art/designs.py`): passport page (B), ink-stamp
 alert (1), red booth icon (①).
 
-- **Full screen:** navy passport header with a gold arrow, the next booth and its distance;
-  below it every booth of the current route as a stamp grid. Stamped booths are worn red ink
-  stamps with the date; the booth you are heading to has a gold dot.
-- **Half screen:** header and one row of stamps around the target.
-- **Smaller fields:** header only.
+The field has two pages and switches between them by itself (data fields get no touch or
+button input):
+
+- **Summary:** "지금까지 받은 도장" / "Stamps so far" with the count, routes finished, and
+  every route with a badge (red check when finished, red arc for the share collected).
+  Shown until the ride timer runs with a GPS fix, then for a 10 s countdown shown top right
+  (`SUMMARY_START_MS`); "GPS 찾는 중" / "Finding GPS" there while there is no fix. It comes
+  back for 12 s after each stamp (`SUMMARY_STAMP_MS`), and when a new ride starts.
+- **Navigation:** navy header with a big gold arrow, the next booth and its distance; below
+  it a row of the current route's stamps around the target. Stamped booths are worn red ink
+  stamps with the date; the booth you are heading to has a gold dot. Once up, it stays for the
+  rest of the ride: when GPS drops out it keeps the booth name and shows "GPS 찾는 중".
+
+Full screen shows the header and the list or row; half screen the header and a strip (route
+badges or stamps); smaller fields the header only.
 - **Stamp alert (CIQ 3.2+):** a big ink stamp on cream paper, "도장 쾅!" / "Stamped!", the
   full booth name and the route progress.
 
@@ -56,7 +66,9 @@ CIQ_KEY=<store key> ./build.sh export   # store package -> bin/stamprider.iq
 
 For simulator tests, the `SHOT_*` constants at the top of `source/StampRiderView.mc` fake a
 position and heading, pre-stamp booths, force Korean names, draw the alert, or lay out as a
-smaller field. They must be left at their defaults in a release.
+smaller field, hold one page (`SHOT_MODE`), run the ride timer (`SHOT_TIMER`), or lose the fix
+after a while (`SHOT_GPS_OFF`). They must be left at their defaults in a
+release.
 
 ## Settings
 
