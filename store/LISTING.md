@@ -24,7 +24,7 @@ Korea's national bike paths, from the Ara Canal in Incheon to the Nakdong River 
 
 HOW IT WORKS
 • Add Stamp Rider to a data screen.
-• As you set off, it shows your passport: the stamps you have collected so far and the progress of every route.
+• As you set off, it shows your passport: the stamps you have collected so far, the progress of every route, and the day you finished each finished route.
 • Once the ride timer runs and GPS is found, it counts down 10 seconds and points to the nearest booth you have not stamped yet: the booth's name, the distance, and a big arrow relative to your direction of travel.
 • Ride within 100 m of a booth and your Edge beeps and buzzes: "Stamped!"
 • Your stamps stay on the device, so your collection grows ride after ride.
@@ -60,7 +60,7 @@ Source code: https://github.com/youlsa/stamprider
 
 이렇게 동작합니다
 • 데이터 화면에 Stamp Rider를 추가합니다.
-• 출발할 때는 지금까지 받은 도장 수와 노선별 진행 상황을 보여줍니다.
+• 출발할 때는 지금까지 받은 도장 수와 노선별 진행 상황, 완주한 노선의 완주 날짜를 보여줍니다.
 • 라이딩 타이머가 돌고 GPS가 잡히면 10초를 센 뒤, 아직 도장을 찍지 않은 가장 가까운 인증센터의 이름과 거리를 보여주고, 큰 화살표로 내 진행 방향 기준 방향을 알려줍니다.
 • 인증센터 100m 안으로 들어가면 소리와 진동과 함께 "도장 쾅!"
 • 모은 도장은 기기에 저장되어, 탈 때마다 수집이 늘어납니다.
@@ -92,7 +92,10 @@ Stamp Rider는 재미와 개인 기록을 위한 비공식 앱입니다. 인증�
 ## What's New
 
 ```
-Version 1.1.0
+Version 1.1.1
+• Finished routes show the day you finished them on the summary page, like a dated passport stamp
+
+1.1.0
 • New summary page as you set off: stamps so far, routes finished, and every route's progress
 • Then a navigation page with a bigger arrow and distance to the next booth
 • The summary shows again for a few seconds after each stamp
@@ -103,7 +106,10 @@ Version 1.1.0
 ```
 
 ```
-버전 1.1.0
+버전 1.1.1
+• 요약 화면에서 완주한 노선 옆에 완주한 날짜를 보여줌, 인증수첩에 찍힌 날짜처럼
+
+1.1.0
 • 출발할 때 요약 화면: 지금까지 받은 도장, 완주한 노선, 노선별 진행 상황
 • 그 다음 안내 화면: 다음 인증센터까지 화살표와 거리를 더 크게
 • 도장을 찍은 뒤 몇 초 동안 요약 화면을 다시 보여줌
@@ -119,7 +125,7 @@ Version 1.1.0
 |---|---|
 | `store-icon-500.png` | App icon (500x500) |
 | `store-icon-128.png` | On-device store icon (128x128, optional) |
-| `01-stamp-rider.png` | Screenshot 1: summary page (stamps so far, every route) |
+| `01-stamp-rider.png` | Screenshot 1: summary page (stamps so far, every route, finish dates) |
 | `02-next-booth.png` | Screenshot 2: navigation page (next booth, Nakdonggang) |
 | `03-stamped.png` | Screenshot 3: stamp alert |
 | `04-route-done.png` | Screenshot 4: route finished |

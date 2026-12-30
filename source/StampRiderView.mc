@@ -24,6 +24,7 @@ const SHOT_FIELD_H = 0;        // > 0: lay out as a field this many pixels tall 
 const SHOT_MODE = 0;           // 1: always the summary page, 2: always the navigation page
 const SHOT_TIMER = 0;          // 1: act as if the ride timer runs
 const SHOT_GPS_OFF = 0;        // > 0: with SHOT_LAT, lose the fix this many ms after start
+const SHOT_DAY0 = 0;           // > 0: SHOT_GOT stamped from this local day on, a week apart
 
 // How long the summary stays up: counted down once the ride timer runs and GPS has a fix,
 // and after a stamp
@@ -65,7 +66,7 @@ class StampRiderView extends WatchUi.DataField {
         DataField.initialize();
         mTracker = new StampTracker();
         if (SHOT_GOT.size() > 0) {
-            mTracker.preset(SHOT_GOT);
+            mTracker.preset(SHOT_GOT, SHOT_DAY0);
         }
         mKorean = SHOT_KOREAN == 1 || System.getDeviceSettings().systemLanguage == System.LANGUAGE_KOR;
         readSettings();
@@ -374,7 +375,8 @@ class StampRiderView extends WatchUi.DataField {
         dc.drawText(w - x, hh * 0.68, fr, routes, Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
-    // Every route in two columns: badge, short name, stamps of the route.
+    // Every route in two columns: badge, short name, stamps of the route; a finished route
+    // shows the day it was finished instead, like a dated passport stamp.
     hidden function drawRouteList(dc as Graphics.Dc, y0 as Number, w as Number, h as Number) as Void {
         var n = Centers.ROUTE_BOOTHS.size();
         var rows = (n + 1) / 2;
@@ -410,7 +412,9 @@ class StampRiderView extends WatchUi.DataField {
             var tx = cx + d / 2 + w * 0.02;
             dc.drawText(tx, cy, f, routeShort(r), Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
             dc.setColor(done ? C_INK : C_SUB, Graphics.COLOR_TRANSPARENT);
-            dc.drawText((col + 1) * cw - w * 0.03, cy, f, p[0] + "/" + p[1], Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
+            var day = done ? mTracker.routeDoneDay(r) : 0;
+            var right = (day > 1) ? dateText(day) : p[0] + "/" + p[1];
+            dc.drawText((col + 1) * cw - w * 0.03, cy, f, right, Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
         }
     }
 

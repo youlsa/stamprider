@@ -86,13 +86,14 @@ class StampTracker {
         Application.Storage.setValue(KEY_GOT, got);
     }
 
-    // Debug: start from exactly these booths stamped today (not saved).
-    function preset(ids as Array<Number>) as Void {
+    // Debug: start from exactly these booths stamped (not saved). day0 > 0: the first one on
+    // that local day, each next one a week later; 0: all today.
+    function preset(ids as Array<Number>, day0 as Number) as Void {
         for (var i = 0; i < Centers.COUNT; i++) {
             got[i] = 0;
         }
         for (var i = 0; i < ids.size(); i++) {
-            got[ids[i]] = today();
+            got[ids[i]] = (day0 > 0) ? day0 + i * 7 : today();
         }
     }
 
@@ -199,6 +200,23 @@ class StampTracker {
             }
         }
         return [n, ids.size()];
+    }
+
+    // Local day a finished route got its last stamp; 1 when every booth of it was marked
+    // "finished before" (no date); 0 while the route is not finished.
+    function routeDoneDay(route as Number) as Number {
+        var ids = Centers.ROUTE_BOOTHS[route];
+        var day = 1;
+        for (var i = 0; i < ids.size(); i++) {
+            var g = got[ids[i]];
+            if (g == 0) {
+                return 0;
+            }
+            if (g > day) {
+                day = g;
+            }
+        }
+        return day;
     }
 
     // First route (in table order) that contains the booth.

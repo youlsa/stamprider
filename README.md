@@ -17,7 +17,9 @@ The field has two pages and switches between them by itself (data fields get no 
 button input):
 
 - **Summary:** "지금까지 받은 도장" / "Stamps so far" with the count, routes finished, and
-  every route with a badge (red check when finished, red arc for the share collected).
+  every route with a badge (red check when finished, red arc for the share collected). A
+  finished route shows the day of its last stamp (M.DD) instead of its count; routes marked
+  "finished before" keep the count, as they have no date.
   Shown until the ride timer runs with a GPS fix, then for a 10 s countdown shown top right
   (`SUMMARY_START_MS`); "GPS 찾는 중" / "Finding GPS" there while there is no fix. It comes
   back for 12 s after each stamp (`SUMMARY_STAMP_MS`), and when a new ride starts.
@@ -67,7 +69,8 @@ CIQ_KEY=<store key> ./build.sh export   # store package -> bin/stamprider.iq
 For simulator tests, the `SHOT_*` constants at the top of `source/StampRiderView.mc` fake a
 position and heading, pre-stamp booths, force Korean names, draw the alert, or lay out as a
 smaller field, hold one page (`SHOT_MODE`), run the ride timer (`SHOT_TIMER`), or lose the fix
-after a while (`SHOT_GPS_OFF`). They must be left at their defaults in a
+after a while (`SHOT_GPS_OFF`); `SHOT_DAY0` dates the pre-stamped booths a week apart from
+that day. They must be left at their defaults in a
 release.
 
 ## Settings
