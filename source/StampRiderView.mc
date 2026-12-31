@@ -25,6 +25,11 @@ const SHOT_MODE = 0;           // 1: always the summary page, 2: always the navi
 const SHOT_TIMER = 0;          // 1: act as if the ride timer runs
 const SHOT_GPS_OFF = 0;        // > 0: with SHOT_LAT, lose the fix this many ms after start
 const SHOT_DAY0 = 0;           // > 0: SHOT_GOT stamped from this local day on, a week apart
+const SHOT_DLAT = 0;           // != 0: with SHOT_LAT, move north this many 1/100000 degree a second
+
+// Approach alerts: a short buzz when the next booth is this close (metres)
+const WARN_FAR_M = 1000;
+const WARN_NEAR_M = 200;
 
 // How long the summary stays up: counted down once the ride timer runs and GPS has a fix,
 // and after a stamp
@@ -39,6 +44,7 @@ const C_GOLD = 0xFFD54F;
 const C_EMPTY = 0xC8B9A0;      // dashed circle of a booth not stamped yet
 const C_EMPTY_TEXT = 0xA8987E;
 const C_SUB = 0x786450;
+const C_MEDAL_RIM = 0xB8860B;  // dark gold rim of the route medal
 
 // Stamp Rider data field: a passport page with two faces.
 // Summary: stamps collected so far and every route's progress. Shown until the ride timer
@@ -61,6 +67,9 @@ class StampRiderView extends WatchUi.DataField {
     hidden var mNavStarted = false; // navigation page reached in this ride
     hidden var mStartMs = System.getTimer();   // debug: SHOT_GPS_OFF
     hidden var mSummaryUntil = 0;   // System.getTimer() until which the summary is shown
+    hidden var mApproach = true;    // setting: buzz at WARN_FAR_M and WARN_NEAR_M
+    hidden var mWarnTarget = -1;    // booth the approach alerts are counting for
+    hidden var mWarnStage = 0;      // 0: none given yet, 1: far one given, 2: near one given
 
     function initialize() {
         DataField.initialize();
@@ -95,6 +104,7 @@ class StampRiderView extends WatchUi.DataField {
         if (mRoute >= 0) {
             mTracker.shownRoute = mRoute;
         }
+        mApproach = Application.Properties.getValue("approachAlert") != false;
         var m = Application.Properties.getValue("radius");
         mTracker.setRadius((m instanceof Number && m >= 30) ? m : 100);
 
@@ -131,6 +141,9 @@ class StampRiderView extends WatchUi.DataField {
             mNavAt = 0;
         }
         locate(info);
+        if (mHasFix) {
+            approach(timer > 0);
+        }
         if (!mNavStarted) {
             if (timer > 0 && mHasFix && mTracker.target >= 0) {
                 var now = System.getTimer();
@@ -153,7 +166,7 @@ class StampRiderView extends WatchUi.DataField {
             return;
         }
         if (SHOT_LAT != 0) {
-            lat = SHOT_LAT;
+            lat = SHOT_LAT + SHOT_DLAT * (System.getTimer() - mStartMs) / 1000;
             lon = SHOT_LON;
             mHeading = Math.toRadians(SHOT_HEADING).toFloat();
         } else {
@@ -181,6 +194,48 @@ class StampRiderView extends WatchUi.DataField {
             updateFit();
             celebrate(stamped);
             mSummaryUntil = System.getTimer() + SUMMARY_STAMP_MS;
+        }
+    }
+
+    // A short buzz (and tone) when the next booth comes within WARN_FAR_M, two when within
+    // WARN_NEAR_M; each once per booth. A new target starts at the stage its distance is
+    // already at, silently, so starting a ride next to a booth or a target change gives no buzz.
+    hidden function approach(riding as Boolean) as Void {
+        var t = mTracker.target;
+        if (t < 0) {
+            return;
+        }
+        var d = mTracker.distance;
+        if (t != mWarnTarget) {
+            mWarnTarget = t;
+            mWarnStage = (d <= WARN_NEAR_M) ? 2 : ((d <= WARN_FAR_M) ? 1 : 0);
+            return;
+        }
+        var stage = mWarnStage;
+        if (d <= WARN_NEAR_M) {
+            stage = 2;
+        } else if (d <= WARN_FAR_M && stage < 1) {
+            stage = 1;
+        }
+        if (stage > mWarnStage) {
+            mWarnStage = stage;
+            if (riding && mApproach) {
+                warn(stage);
+            }
+        }
+    }
+
+    hidden function warn(stage as Number) as Void {
+        if (Attention has :playTone) {
+            Attention.playTone(stage == 2 ? Attention.TONE_ALERT_HI : Attention.TONE_ALERT_LO);
+        }
+        if (Attention has :vibrate) {
+            var buzz = [new Attention.VibeProfile(60, 200)];
+            if (stage == 2) {
+                buzz.add(new Attention.VibeProfile(0, 150));
+                buzz.add(new Attention.VibeProfile(60, 200));
+            }
+            Attention.vibrate(buzz);
         }
     }
 
@@ -258,16 +313,20 @@ class StampRiderView extends WatchUi.DataField {
 
     // ------------------------------------------------------------------ alert
 
-    hidden function alertFor(id as Number, r as Number) as StampAlert {
+    hidden function alertFor(id as Number, r as Number) as WatchUi.DataFieldAlert {
         var p = mTracker.routeProgress(r);
-        var title = mKorean ? "도장 쾅!" : "Stamped!";
-        var line = routeName(r) + " " + p[0] + "/" + p[1];
+        var date = dateText(StampTracker.today());
         if (p[0] == p[1]) {
-            // the last booth of a route
-            title = mKorean ? routeName(r) + " 완주!" : routeName(r) + " done!";
-            line = (mKorean ? "전체 " : "total ") + mTracker.totalGot() + "/" + Centers.COUNT;
+            // the last booth of a route: a medal instead of the stamp
+            var all = mTracker.totalGot() >= Centers.COUNT;
+            var title = all ? (mKorean ? "모든 노선 완주!" : "Every route done!")
+                : (mKorean ? routeName(r) + " 완주!" : routeName(r) + " done!");
+            var line = (mKorean ? "완주 " : "Routes ") + routesDone() + "/" + Centers.ROUTE_BOOTHS.size()
+                + (mKorean ? ", 도장 " : " · stamps ") + mTracker.totalGot() + "/" + Centers.COUNT;
+            return new MedalAlert(routeShort(r), date, title, name(id), line);
         }
-        return new StampAlert(label(id), dateText(StampTracker.today()), title, name(id), line);
+        return new StampAlert(label(id), date, mKorean ? "도장 쾅!" : "Stamped!", name(id),
+            routeName(r) + " " + p[0] + "/" + p[1]);
     }
 
     hidden function celebrate(id as Number) as Void {
@@ -700,5 +759,74 @@ class StampAlert extends WatchUi.DataFieldAlert {
         var f2 = StampRiderView.fit(dc, mFull, [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], w * 0.92, h * 0.08);
         dc.drawText(w / 2, h * 0.80, f2, StampRiderView.cut(dc, mFull, f2, w * 0.92), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         dc.drawText(w / 2, h * 0.89, Graphics.FONT_SMALL, mLine, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+}
+
+// Shown instead of the stamp when a route is finished: a gold medal on a ribbon.
+class MedalAlert extends WatchUi.DataFieldAlert {
+
+    hidden var mRoute as String;
+    hidden var mDate as String;
+    hidden var mTitle as String;
+    hidden var mFull as String;
+    hidden var mLine as String;
+
+    // route: short route name on the medal, full: booth stamped last, line: routes and stamps
+    function initialize(route as String, date as String, title as String, full as String, line as String) {
+        DataFieldAlert.initialize();
+        mRoute = route;
+        mDate = date;
+        mTitle = title;
+        mFull = full;
+        mLine = line;
+    }
+
+    function onUpdate(dc as Graphics.Dc) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
+        }
+        dc.setColor(C_CREAM, C_CREAM);
+        dc.clear();
+        var d = (w < h * 0.56) ? w * 0.62 : h * 0.38;
+        var cx = w / 2.0;
+        var cy = h * 0.38;
+        var r = d / 2;
+
+        // ribbon: two bands from the top edge down behind the medal
+        var bw = d * 0.30;
+        dc.setColor(C_NAVY, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon([[cx - d * 0.62, 0], [cx - d * 0.62 + bw, 0], [cx + bw * 0.5, cy - r * 0.5], [cx - bw * 0.5, cy - r * 0.5]]);
+        dc.setColor(C_INK, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon([[cx + d * 0.62 - bw, 0], [cx + d * 0.62, 0], [cx + bw * 0.5, cy - r * 0.5], [cx - bw * 0.5, cy - r * 0.5]]);
+
+        // medal: dark gold rim, gold face, thin inner ring, route name and date
+        dc.setColor(C_MEDAL_RIM, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(cx, cy, r);
+        dc.setColor(C_GOLD, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(cx, cy, r * 0.86);
+        var pw = (d / 40).toNumber();
+        dc.setPenWidth(pw > 1 ? pw : 1);
+        dc.setColor(C_MEDAL_RIM, Graphics.COLOR_TRANSPARENT);
+        dc.drawCircle(cx, cy, r * 0.74);
+        dc.setPenWidth(1);
+        var inner = r * 0.74 * 2 * 0.82;
+        dc.setColor(C_NAVY, Graphics.COLOR_TRANSPARENT);
+        var f = StampRiderView.fit(dc, mRoute, [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL,
+            Graphics.FONT_TINY, Graphics.FONT_XTINY], inner, d * 0.26);
+        dc.drawText(cx, cy - d * 0.05, f, StampRiderView.cut(dc, mRoute, f, inner), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        var fd = StampRiderView.fit(dc, mDate, [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], inner * 0.7, d * 0.14);
+        dc.setColor(C_MEDAL_RIM, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, cy + d * 0.20, fd, mDate, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+
+        dc.setColor(C_INK, Graphics.COLOR_TRANSPARENT);
+        var ft = StampRiderView.fit(dc, mTitle, [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL], w * 0.92, h * 0.12);
+        dc.drawText(w / 2, h * 0.68, ft, StampRiderView.cut(dc, mTitle, ft, w * 0.92), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.setColor(C_SUB, Graphics.COLOR_TRANSPARENT);
+        var f2 = StampRiderView.fit(dc, mFull, [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], w * 0.92, h * 0.08);
+        dc.drawText(w / 2, h * 0.80, f2, StampRiderView.cut(dc, mFull, f2, w * 0.92), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        var f3 = StampRiderView.fit(dc, mLine, [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], w * 0.94, h * 0.08);
+        dc.drawText(w / 2, h * 0.89, f3, mLine, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 }

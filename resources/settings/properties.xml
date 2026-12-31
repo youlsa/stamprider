@@ -3,6 +3,8 @@
     <property id="route" type="number">0</property>
     <!-- metres from a booth that count as a visit -->
     <property id="radius" type="number">100</property>
+    <!-- short buzz and tone when the next booth is 1 km and 200 m away -->
+    <property id="approachAlert" type="boolean">true</property>
     <!-- routes finished before installing the app: their booths count as stamped (no date) -->
     <property id="done1" type="boolean">false</property>
     <property id="done2" type="boolean">false</property>

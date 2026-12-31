@@ -26,13 +26,14 @@ HOW IT WORKS
 • Add Stamp Rider to a data screen.
 • As you set off, it shows your passport: the stamps you have collected so far, the progress of every route, and the day you finished each finished route.
 • Once the ride timer runs and GPS is found, it counts down 10 seconds and points to the nearest booth you have not stamped yet: the booth's name, the distance, and a big arrow relative to your direction of travel.
+• A short buzz 1 km before the booth and two at 200 m, so you don't ride past it.
 • Ride within 100 m of a booth and your Edge beeps and buzzes: "Stamped!"
 • Your stamps stay on the device, so your collection grows ride after ride.
 
 FEATURES
 • A summary page: stamps so far, routes finished, and every route's progress
 • A navigation page: the next booth, with the stamps of the current route and the date you collected each one
-• "Route done!" when you collect the last booth of a route
+• A gold medal with the route name and date when you collect the last booth of a route
 • The stamps of each ride and your collection total in the Garmin Connect activity summary
 • All 85 booths on 13 routes are built in: no phone connection or internet needed
 • Full screen, half screen and small field layouts
@@ -41,6 +42,7 @@ FEATURES
 SETTINGS (Garmin Connect app → Connect IQ → Stamp Rider)
 • Route to follow: the nearest booth of any route, or only one route
 • Stamp radius: 30–500 m (default 100)
+• Buzz 1 km and 200 m before a booth: on or off (default on)
 • Finished before: mark routes you completed before installing the app
 • Erase all stamps
 
@@ -62,13 +64,14 @@ Source code: https://github.com/youlsa/stamprider
 • 데이터 화면에 Stamp Rider를 추가합니다.
 • 출발할 때는 지금까지 받은 도장 수와 노선별 진행 상황, 완주한 노선의 완주 날짜를 보여줍니다.
 • 라이딩 타이머가 돌고 GPS가 잡히면 10초를 센 뒤, 아직 도장을 찍지 않은 가장 가까운 인증센터의 이름과 거리를 보여주고, 큰 화살표로 내 진행 방향 기준 방향을 알려줍니다.
+• 인증센터 1km 전에 짧게 한 번, 200m 전에 두 번 진동해서 지나치지 않게 알려줍니다.
 • 인증센터 100m 안으로 들어가면 소리와 진동과 함께 "도장 쾅!"
 • 모은 도장은 기기에 저장되어, 탈 때마다 수집이 늘어납니다.
 
 기능
 • 요약 화면: 지금까지 받은 도장, 완주한 노선, 노선별 진행 상황
 • 안내 화면: 다음 인증센터와 지금 노선의 도장, 찍은 도장에는 날짜까지
-• 노선의 마지막 인증센터를 찍으면 "○○ 완주!"
+• 노선의 마지막 인증센터를 찍으면 노선 이름과 날짜가 새겨진 금메달과 함께 "○○ 완주!"
 • 라이딩마다 얻은 도장 수와 모은 도장 수를 Garmin Connect 활동 요약에 기록
 • 13개 노선 85곳 인증센터 위치 내장: 휴대폰 연결이나 인터넷 없이 동작
 • 전체 화면, 반 화면, 작은 칸 배치 지원
@@ -77,6 +80,7 @@ Source code: https://github.com/youlsa/stamprider
 설정 (Garmin Connect 앱 → Connect IQ → Stamp Rider)
 • 안내할 노선: 전체 노선 중 가장 가까운 곳, 또는 한 노선만
 • 도장 인정 거리: 30~500m (기본 100m)
+• 인증센터 1km, 200m 전에 진동 알림: 켜기/끄기 (기본 켜기)
 • 앱 설치 전 완주: 이미 완주한 노선을 표시하면 그 노선의 도장이 채워집니다
 • 모든 도장 지우기
 
@@ -92,7 +96,11 @@ Stamp Rider는 재미와 개인 기록을 위한 비공식 앱입니다. 인증�
 ## What's New
 
 ```
-Version 1.1.1
+Version 1.2.0
+• Approach alerts: a short buzz 1 km before the next booth and two at 200 m (can be switched off in the settings)
+• Finish a route and get a gold medal with the route name and date
+
+1.1.1
 • Finished routes show the day you finished them on the summary page, like a dated passport stamp
 
 1.1.0
@@ -106,7 +114,11 @@ Version 1.1.1
 ```
 
 ```
-버전 1.1.1
+버전 1.2.0
+• 다가가면 미리 알림: 다음 인증센터 1km 전에 짧게 한 번, 200m 전에 두 번 진동 (설정에서 끌 수 있음)
+• 노선을 완주하면 노선 이름과 날짜가 새겨진 금메달
+
+1.1.1
 • 요약 화면에서 완주한 노선 옆에 완주한 날짜를 보여줌, 인증수첩에 찍힌 날짜처럼
 
 1.1.0
@@ -128,10 +140,10 @@ Version 1.1.1
 | `01-stamp-rider.png` | Screenshot 1: summary page (stamps so far, every route, finish dates) |
 | `02-next-booth.png` | Screenshot 2: navigation page (next booth, Nakdonggang) |
 | `03-stamped.png` | Screenshot 3: stamp alert |
-| `04-route-done.png` | Screenshot 4: route finished |
+| `04-route-done.png` | Screenshot 4: route finished (gold medal) |
 | `05-english.png` | Screenshot 5: English |
 | `06-every-edge.png` | Screenshot 6: Edge 1040, 540, Explore 2 |
-| `screen/screen-1..6.png` | Screen images: the bare Edge 840 screen (246x322), no device frame or caption: summary (Korean), navigation (Korean), stamp alert, route done, summary (English), stamp alert (English) |
+| `screen/screen-1..6.png` | Screen images: the bare Edge 840 screen (246x322), no device frame or caption: summary (Korean), navigation (Korean), stamp alert, route medal, summary (English), stamp alert (English) |
 
 All screenshots are 800x1000 and under 150 KB.
 

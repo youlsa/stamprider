@@ -31,7 +31,11 @@ button input):
 Full screen shows the header and the list or row; half screen the header and a strip (route
 badges or stamps); smaller fields the header only.
 - **Stamp alert (CIQ 3.2+):** a big ink stamp on cream paper, "도장 쾅!" / "Stamped!", the
-  full booth name and the route progress.
+  full booth name and the route progress. The last booth of a route shows a gold medal on a
+  ribbon instead, with the route name, the date, "○○ 완주!" and routes / stamps so far.
+- **Approach alerts:** during a ride, one short buzz and tone when the next booth comes within
+  1 km and two within 200 m (`WARN_FAR_M`, `WARN_NEAR_M`), once per booth. A new target that is
+  already that close gives none, so a ride starting next to a booth stays quiet.
 
 Booth names are Korean when the device language is Korean (only then does the device have
 Hangul fonts), English otherwise. Short stamp labels are in `tools/make_centers.py`.
@@ -70,13 +74,14 @@ For simulator tests, the `SHOT_*` constants at the top of `source/StampRiderView
 position and heading, pre-stamp booths, force Korean names, draw the alert, or lay out as a
 smaller field, hold one page (`SHOT_MODE`), run the ride timer (`SHOT_TIMER`), or lose the fix
 after a while (`SHOT_GPS_OFF`); `SHOT_DAY0` dates the pre-stamped booths a week apart from
-that day. They must be left at their defaults in a
+that day; `SHOT_DLAT` moves the fake position north each second (approach alerts). They must be left at their defaults in a
 release.
 
 ## Settings
 
 - Route to follow: nearest booth of any route, or one route.
 - Stamp radius: 30–500 m (default 100).
+- Buzz 1 km and 200 m before a booth: on or off (default on).
 - Finished before: one switch per route; its booths count as stamped (shown without a date).
 - Erase all stamps: acts once each time it is switched on.
 
