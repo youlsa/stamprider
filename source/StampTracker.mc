@@ -63,7 +63,7 @@ class StampTracker {
             }
         }
         if (changed) {
-            Application.Storage.setValue(KEY_GOT, got);
+            save();
         }
     }
 
@@ -83,7 +83,44 @@ class StampTracker {
         for (var i = 0; i < Centers.COUNT; i++) {
             got[i] = 0;
         }
+        save();
+    }
+
+    // Keep the stamps, and their backup code in the settings.
+    function save() as Void {
         Application.Storage.setValue(KEY_GOT, got);
+        writeBackup();
+    }
+
+    // Puts the current backup code in the read-only "backupCode" setting if it changed.
+    function writeBackup() as Void {
+        var code = BackupCode.encode(got);
+        if (!code.equals(Application.Properties.getValue("backupCode"))) {
+            Application.Properties.setValue("backupCode", code);
+        }
+    }
+
+    // Adds the stamps of a backup code to the ones on the device (a booth stamped on both
+    // keeps the device's date; a "finished before" mark takes the code's date). Returns how many booths it added, or -1 for an invalid code.
+    function restore(code as String) as Number {
+        var pairs = BackupCode.decode(code, Centers.COUNT);
+        if (pairs == null) {
+            return -1;
+        }
+        var added = 0;
+        for (var i = 0; i < pairs.size(); i++) {
+            var id = pairs[i][0];
+            var v = pairs[i][1];
+            if (v > 1 && got[id] <= 1) {
+                // a ridden stamp also replaces a "finished before" mark, which has no date
+                if (got[id] == 0) {
+                    added++;
+                }
+                got[id] = v;
+            }
+        }
+        save();
+        return added;
     }
 
     // Debug: start from exactly these booths stamped (not saved). day0 > 0: the first one on
@@ -135,7 +172,7 @@ class StampTracker {
             if (got[i] == 0 && d <= mRadius) {
                 got[i] = today();
                 stamped = i;
-                Application.Storage.setValue(KEY_GOT, got);
+                save();
             }
             if (got[i] != 0) {
                 continue;
@@ -227,5 +264,139 @@ class StampTracker {
             }
         }
         return 0;
+    }
+}
+
+// Backup code for the stamps: the app keeps it in the read-only "backupCode" setting, so the
+// rider can copy it from the Garmin Connect app and paste it into "restoreCode" after
+// reinstalling. Only stamps collected by riding go in: the "finished before" marks (1) follow
+// the settings switches and come back when the rider switches them on again. Crockford base 32, in groups of 5 joined by "-", ending in a 2-character
+// checksum. "SR1": per stamped booth its id (2 characters) and its day (3 characters: 0 =
+// stamped before the app, else days since 2020-01-01 plus 1). "SR2", shorter when many booths
+// are stamped: 3 characters for every booth in order (0 = not stamped, 1 = before the app,
+// else days since 2020-01-01 plus 2).
+module BackupCode {
+
+    const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+    const DAY0 = 18262;     // 2020-01-01 as days since 1970-01-01
+
+    function digits(v as Number, n as Number) as String {
+        var out = "";
+        for (var i = 0; i < n; i++) {
+            out = ALPHABET.substring(v % 32, v % 32 + 1) + out;
+            v = v / 32;
+        }
+        return out;
+    }
+
+    function checksum(body as String) as Number {
+        var chars = body.toCharArray();
+        var sum = 0;
+        for (var i = 0; i < chars.size(); i++) {
+            sum = (sum + (i + 1) * (chars[i].toNumber() % 97)) % 1024;
+        }
+        return sum;
+    }
+
+    // Days since DAY0 plus base, kept within 3 characters.
+    function day(g as Number, base as Number) as Number {
+        var d = g - DAY0 + base;
+        return (d < base) ? base : ((d > 32767) ? 32767 : d);
+    }
+
+    function encode(got as Array<Number>) as String {
+        var n = 0;
+        for (var i = 0; i < got.size(); i++) {
+            if (got[i] > 1) {
+                n++;
+            }
+        }
+        var body;
+        if (n * 5 <= got.size() * 3) {
+            body = "SR1";
+            for (var i = 0; i < got.size(); i++) {
+                var g = got[i];
+                if (g > 1) {
+                    body += digits(i, 2) + digits(day(g, 1), 3);
+                }
+            }
+        } else {
+            body = "SR2";
+            for (var i = 0; i < got.size(); i++) {
+                var g = got[i];
+                body += digits((g <= 1) ? 0 : day(g, 2), 3);
+            }
+        }
+        body += digits(checksum(body), 2);
+        // groups of five, easier to read and compare
+        var out = "";
+        for (var i = 0; i < body.length(); i += 5) {
+            var e = (i + 5 < body.length()) ? i + 5 : body.length();
+            out += (i > 0 ? "-" : "") + body.substring(i, e);
+        }
+        return out;
+    }
+
+    // [id, stored value] pairs of a code, or null when it is not a valid code. Spaces, dashes
+    // and lower case are fine; O reads as 0 and I, L as 1.
+    function decode(code as String, count as Number) as Array<Array<Number> >? {
+        var chars = code.toUpper().toCharArray();
+        var body = "";
+        for (var i = 0; i < chars.size(); i++) {
+            var c = chars[i];
+            if (c == 'O') {
+                c = '0';
+            } else if (c == 'I' || c == 'L') {
+                c = '1';
+            }
+            if (ALPHABET.find(c.toString()) != null) {
+                body += c.toString();
+            }
+        }
+        if (body.length() < 5) {
+            return null;
+        }
+        var kind = body.substring(0, 3);
+        var dense = kind.equals("SR2");
+        if (!(dense || kind.equals("SR1")) || (body.length() - 5) % (dense ? 3 : 5) != 0) {
+            return null;
+        }
+        var main = body.substring(0, body.length() - 2);
+        var sum = value(body.substring(body.length() - 2, body.length()));
+        if (sum != checksum(main)) {
+            return null;
+        }
+        var out = [] as Array<Array<Number> >;
+        if (dense) {
+            for (var i = 3; i < main.length(); i += 3) {
+                var id = (i - 3) / 3;
+                var d = value(main.substring(i, i + 3));
+                if (id >= count) {
+                    return null;
+                }
+                if (d > 0) {
+                    out.add([id, (d == 1) ? 1 : d + DAY0 - 2]);
+                }
+            }
+            return out;
+        }
+        for (var i = 3; i < main.length(); i += 5) {
+            var id = value(main.substring(i, i + 2));
+            var d = value(main.substring(i + 2, i + 5));
+            if (id >= count) {
+                return null;
+            }
+            out.add([id, (d == 0) ? 1 : d + DAY0 - 1]);
+        }
+        return out;
+    }
+
+    function value(t as String) as Number {
+        var v = 0;
+        var chars = t.toCharArray();
+        for (var i = 0; i < chars.size(); i++) {
+            v = v * 32 + (ALPHABET.find(chars[i].toString()) as Number);
+        }
+        return v;
     }
 }

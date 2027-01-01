@@ -32,6 +32,9 @@
     <string id="d12">앱 설치 전 완주: 동해안 (경북)</string>
     <string id="d13">앱 설치 전 완주: 제주</string>
     <string id="approachTitle">인증센터 1km, 200m 전에 진동 알림</string>
+    <string id="backupTitle">백업 코드 (복사해서 안전한 곳에 보관하세요)</string>
+    <string id="restoreTitle">도장 복원: 백업 코드 붙여넣기</string>
+    <string id="restorePrompt">이 앱의 백업 코드를 붙여넣으세요. 코드의 도장이 기기의 도장에 더해집니다.</string>
     <string id="eraseTitle">모든 도장 지우기</string>
     <string id="fitRide">획득한 도장</string>
     <string id="fitTotal">모은 도장</string>

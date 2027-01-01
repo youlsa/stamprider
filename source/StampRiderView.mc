@@ -118,6 +118,18 @@ class StampRiderView extends WatchUi.DataField {
             Application.Storage.setValue("eraseSeen", erase);
         }
 
+        // restore from a backup code: acts once per code; the setting then shows the result
+        // (the phone may send an old value again later: a code or result seen before is skipped)
+        var rc = Application.Properties.getValue("restoreCode");
+        if (rc instanceof String && rc.length() > 0 && !rc.equals(Application.Storage.getValue("restoreSeen"))
+                && !rc.equals(Application.Storage.getValue("restoreResult"))) {
+            var n = mTracker.restore(rc);
+            var result = (n < 0) ? (mKorean ? "코드 오류" : "Invalid code") : (mKorean ? "복원됨 +" : "Restored +") + n;
+            Application.Storage.setValue("restoreSeen", rc);
+            Application.Storage.setValue("restoreResult", result);
+            Application.Properties.setValue("restoreCode", result);
+        }
+
         // routes finished before the app
         var n = Centers.ROUTE_BOOTHS.size();
         var done = new Array<Boolean>[n];
@@ -128,6 +140,7 @@ class StampRiderView extends WatchUi.DataField {
         for (var i = 0; i < n; i++) {
             mTracker.setDoneBefore(i, done[i]);
         }
+        mTracker.writeBackup();
         if (mTotalField != null) {
             updateFit();
         }

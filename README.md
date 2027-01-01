@@ -84,6 +84,13 @@ release.
 - Buzz 1 km and 200 m before a booth: on or off (default on).
 - Finished before: one switch per route; its booths count as stamped (shown without a date).
 - Erase all stamps: acts once each time it is switched on.
+- Backup code (read-only): the app writes the stamps collected by riding as a code
+  (`BackupCode` in `source/StampTracker.mc`: "SR1" lists stamped booths, "SR2" every booth,
+  whichever is shorter; 311 characters at most, with a checksum). "Finished before" marks are
+  left out, as they follow their switches.
+- Restore stamps: paste a backup code; its stamps are added (the device's own dates win) and
+  the setting then shows the result ("Restored +n" or "Invalid code"). A code or result seen
+  before is not applied again, as the phone may send an old value back.
 
 ## Activity data
 

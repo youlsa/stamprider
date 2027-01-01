@@ -32,6 +32,9 @@
     <string id="d12">Finished before: East Coast (Gyeongbuk)</string>
     <string id="d13">Finished before: Jeju</string>
     <string id="approachTitle">Buzz 1 km and 200 m before a booth</string>
+    <string id="backupTitle">Backup code (copy it and keep it somewhere safe)</string>
+    <string id="restoreTitle">Restore stamps: paste a backup code</string>
+    <string id="restorePrompt">Paste a backup code from this app. Its stamps are added to the ones on the device.</string>
     <string id="eraseTitle">Erase all stamps</string>
     <string id="fitRide">Stamps</string>
     <string id="fitTotal">Stamp collection</string>

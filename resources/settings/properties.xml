@@ -19,6 +19,10 @@
     <property id="done11" type="boolean">false</property>
     <property id="done12" type="boolean">false</property>
     <property id="done13" type="boolean">false</property>
+    <!-- written by the app: the stamps as a code the rider can copy (read-only setting) -->
+    <property id="backupCode" type="string"></property>
+    <!-- pasted by the rider: a backup code to add back; the app replaces it with the result -->
+    <property id="restoreCode" type="string"></property>
     <!-- erases every stamp once each time it is switched on -->
     <property id="eraseStamps" type="boolean">false</property>
 </properties>

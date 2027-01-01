@@ -20,7 +20,7 @@ Hunt every red booth on Korea's cross-country bike paths.
 ## Description (English)
 
 ```
-Korea's national bike paths, from the Ara Canal in Incheon to the Nakdong River estuary in Busan, from the Han River to the East Coast and around Jeju, have 85 red stamp booths along the way. Riders stop at each one to stamp their passport, and filling it is a badge of honour. Stamp Rider brings that hunt to your Edge.
+Korea's national bike paths, from the Ara Canal in Incheon to the Nakdong River estuary in Busan, from the Han River to the East Coast and around Jeju, have 85 red stamp booths along the way. Riders stop at each one to stamp their passport (국토종주 인증수첩), and finishing the Four Rivers routes or the whole Grand Slam is a badge of honour. Stamp Rider brings that hunt to your Edge.
 
 HOW IT WORKS
 • Add Stamp Rider to a data screen.
@@ -28,7 +28,7 @@ HOW IT WORKS
 • Once the ride timer runs and GPS is found, it counts down 10 seconds and points to the nearest booth you have not stamped yet: the booth's name, the distance, and a big arrow relative to your direction of travel.
 • A short buzz 1 km before the booth and two at 200 m, so you don't ride past it.
 • Ride within 100 m of a booth and your Edge beeps and buzzes: "Stamped!"
-• Your stamps stay on the device, so your collection grows ride after ride.
+• Your stamps stay on the device, so your collection grows ride after ride, and a backup code in the settings keeps them safe.
 
 FEATURES
 • A summary page: stamps so far, routes finished, and every route's progress
@@ -43,6 +43,7 @@ SETTINGS (Garmin Connect app → Connect IQ → Stamp Rider)
 • Route to follow: the nearest booth of any route, or only one route
 • Stamp radius: 30–500 m (default 100)
 • Buzz 1 km and 200 m before a booth: on or off (default on)
+• Backup code: copy it and keep it somewhere safe; paste it into "Restore stamps" after reinstalling the app or moving to a new Edge
 • Finished before: mark routes you completed before installing the app
 • Erase all stamps
 
@@ -58,7 +59,7 @@ Source code: https://github.com/youlsa/stamprider
 ## Description (한국어)
 
 ```
-인천 아라서해갑문에서 부산 낙동강하구둑까지, 한강에서 동해안과 제주까지. 국토종주 자전거길에는 빨간 인증센터 85곳이 있습니다. 인증수첩에 도장을 하나씩 채워 가는 그 재미를 이제 Edge에서도 즐겨 보세요.
+인천 아라서해갑문에서 부산 낙동강하구둑까지, 한강에서 동해안과 제주까지. 국토종주 자전거길에는 빨간 인증센터 85곳이 있습니다. 4대강 종주부터 국토완주 그랜드슬램까지, 인증수첩에 도장을 하나씩 채워 가는 그 재미를 이제 Edge에서도 즐겨 보세요.
 
 이렇게 동작합니다
 • 데이터 화면에 Stamp Rider를 추가합니다.
@@ -66,7 +67,7 @@ Source code: https://github.com/youlsa/stamprider
 • 라이딩 타이머가 돌고 GPS가 잡히면 10초를 센 뒤, 아직 도장을 찍지 않은 가장 가까운 인증센터의 이름과 거리를 보여주고, 큰 화살표로 내 진행 방향 기준 방향을 알려줍니다.
 • 인증센터 1km 전에 짧게 한 번, 200m 전에 두 번 진동해서 지나치지 않게 알려줍니다.
 • 인증센터 100m 안으로 들어가면 소리와 진동과 함께 "도장 쾅!"
-• 모은 도장은 기기에 저장되어, 탈 때마다 수집이 늘어납니다.
+• 모은 도장은 기기에 저장되어 탈 때마다 수집이 늘어나고, 설정의 백업 코드로 안전하게 보관할 수 있습니다.
 
 기능
 • 요약 화면: 지금까지 받은 도장, 완주한 노선, 노선별 진행 상황
@@ -81,6 +82,7 @@ Source code: https://github.com/youlsa/stamprider
 • 안내할 노선: 전체 노선 중 가장 가까운 곳, 또는 한 노선만
 • 도장 인정 거리: 30~500m (기본 100m)
 • 인증센터 1km, 200m 전에 진동 알림: 켜기/끄기 (기본 켜기)
+• 백업 코드: 복사해서 안전한 곳에 보관하세요. 앱을 다시 설치하거나 Edge를 바꾼 뒤 "도장 복원"에 붙여넣으면 도장이 돌아옵니다
 • 앱 설치 전 완주: 이미 완주한 노선을 표시하면 그 노선의 도장이 채워집니다
 • 모든 도장 지우기
 
@@ -96,7 +98,10 @@ Stamp Rider는 재미와 개인 기록을 위한 비공식 앱입니다. 인증�
 ## What's New
 
 ```
-Version 1.2.0
+Version 1.3.0
+• Stamp backup: the settings show a backup code of your stamps; paste it into "Restore stamps" after reinstalling or on a new Edge
+
+1.2.0
 • Approach alerts: a short buzz 1 km before the next booth and two at 200 m (can be switched off in the settings)
 • Finish a route and get a gold medal with the route name and date
 
@@ -114,7 +119,10 @@ Version 1.2.0
 ```
 
 ```
-버전 1.2.0
+버전 1.3.0
+• 도장 백업: 설정에 내 도장의 백업 코드가 표시됩니다. 앱을 다시 설치하거나 새 Edge에서 "도장 복원"에 붙여넣으세요
+
+1.2.0
 • 다가가면 미리 알림: 다음 인증센터 1km 전에 짧게 한 번, 200m 전에 두 번 진동 (설정에서 끌 수 있음)
 • 노선을 완주하면 노선 이름과 날짜가 새겨진 금메달
 

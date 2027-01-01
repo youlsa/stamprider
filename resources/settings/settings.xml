@@ -62,6 +62,12 @@
     <setting propertyKey="@Properties.done13" title="@Strings.d13">
         <settingConfig type="boolean" />
     </setting>
+    <setting propertyKey="@Properties.backupCode" title="@Strings.backupTitle">
+        <settingConfig type="alphaNumeric" readonly="true" />
+    </setting>
+    <setting propertyKey="@Properties.restoreCode" title="@Strings.restoreTitle" prompt="@Strings.restorePrompt">
+        <settingConfig type="alphaNumeric" />
+    </setting>
     <setting propertyKey="@Properties.eraseStamps" title="@Strings.eraseTitle">
         <settingConfig type="boolean" />
     </setting>
